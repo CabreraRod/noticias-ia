@@ -1,10 +1,9 @@
 name: Edición diaria
 
+# La edición diaria la publica una tarea programada de Claude (ver TAREA_DIARIA.md).
+# Este workflow queda solo como respaldo manual: sin ANTHROPIC_API_KEY publica
+# únicamente noticias de medios en español, sin resúmenes.
 on:
-  schedule:
-    # 12:00 UTC = 09:00 en Argentina (UTC-3, sin horario de verano).
-    # GitHub puede demorar el disparo algunos minutos en horas pico.
-    - cron: "0 12 * * *"
   workflow_dispatch: {}   # botón "Run workflow" para publicar a mano
 
 permissions:

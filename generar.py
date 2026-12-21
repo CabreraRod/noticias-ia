@@ -204,18 +204,21 @@ def hay_claude() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
 
 
-def evaluar_con_claude(candidatas: list[Historia]) -> dict[int, Evaluacion] | None:
+def texto_candidatas(cands: list[dict]) -> str:
+    """Lista de candidatas tal como se le pasa a Claude."""
+    return "\n\n".join(
+        f"[{c['id']}] {c['titulo_original']}\n    Medios ({len(c['medios'])}): {', '.join(c['medios'][:8])}\n"
+        f"    Extracto: {c['extracto'] or '(sin extracto)'}"
+        for c in cands
+    )
+
+
+def evaluar_con_claude(cands: list[dict]) -> dict[int, Evaluacion] | None:
+    """Modo API: requiere ANTHROPIC_API_KEY. (El modo sin clave usa `juntar` + `publicar`.)"""
     if not hay_claude():
         return None
     import anthropic
 
-    lineas = []
-    for i, h in enumerate(candidatas):
-        p = h.principal
-        lineas.append(
-            f"[{i}] {p.titulo}\n    Medios ({len(h.medios)}): {', '.join(h.medios[:8])}\n"
-            f"    Extracto: {p.extracto or '(sin extracto)'}"
-        )
     client = anthropic.Anthropic()
     try:
         resp = client.messages.parse(
@@ -223,7 +226,7 @@ def evaluar_con_claude(candidatas: list[Historia]) -> dict[int, Evaluacion] | No
             max_tokens=16000,
             output_config={"effort": "medium"},
             system=INSTRUCCIONES,
-            messages=[{"role": "user", "content": "\n\n".join(lineas)}],
+            messages=[{"role": "user", "content": texto_candidatas(cands)}],
             output_format=Evaluaciones,
         )
     except anthropic.APIError as e:
@@ -237,48 +240,59 @@ def evaluar_con_claude(candidatas: list[Historia]) -> dict[int, Evaluacion] | No
 
 # --------------------------------------------------------------------------- selección
 
-def seleccionar(ahora: datetime) -> list[dict]:
+def seleccionar(ahora: datetime, solo_espanol: bool) -> list[dict]:
+    """Lee los feeds, agrupa y devuelve las candidatas con su score preliminar."""
     print("Leyendo feeds…")
     articulos = leer_feeds(ahora)
-    if not hay_claude():
-        # Sin Claude no se puede traducir: para que la página salga en español
-        # se usan solo los medios que publican en español.
-        print("  ! Sin ANTHROPIC_API_KEY: se usan solo fuentes en español, sin evaluar importancia.",
-              file=sys.stderr)
+    if solo_espanol:
+        # Sin Claude no se puede traducir: se usan solo los medios que publican en español.
+        print("  ! Sin Claude: se usan solo fuentes en español, sin evaluar importancia.", file=sys.stderr)
         articulos = [a for a in articulos if a.idioma == "es"]
     historias = agrupar(articulos)
     print(f"{len(articulos)} artículos → {len(historias)} historias")
 
-    # Preselección sin Claude (importancia neutra 0.5).
-    def preliminar(h: Historia) -> float:
+    def preliminar(h: Historia) -> float:  # importancia neutra hasta que opine Claude
         return score_final({**componentes(h, ahora), "importancia": 0.5})
 
-    candidatas = sorted(historias, key=preliminar, reverse=True)[:CANDIDATAS]
-    evals = evaluar_con_claude(candidatas)
+    cands = []
+    for i, h in enumerate(sorted(historias, key=preliminar, reverse=True)[:CANDIDATAS]):
+        p = h.principal
+        cands.append({
+            "id": i,
+            "componentes": componentes(h, ahora),
+            "titulo_original": p.titulo,
+            "extracto": "" if p.extracto.startswith(p.titulo[:40]) else p.extracto,
+            "medio": p.medio,
+            "link": p.link,
+            "medios": h.medios,
+            "fecha": p.fecha.isoformat(),
+        })
+    return cands
 
+
+def armar(cands: list[dict], evals: dict[int, Evaluacion] | None) -> list[dict]:
+    """Combina candidatas + evaluaciones de Claude y devuelve el top del día."""
     resultado = []
-    for i, h in enumerate(candidatas):
-        c = componentes(h, ahora)
-        ev = evals.get(i) if evals else None
+    for cand in cands:
+        c = dict(cand["componentes"])
+        ev = evals.get(cand["id"]) if evals else None
         if evals is not None:
             if ev is None or not ev.es_ia or ev.duplicado_de is not None:
                 continue
             c["importancia"] = max(0, min(10, ev.importancia)) / 10
         else:
             c["importancia"] = 0.5
-        p = h.principal
-        extracto = "" if p.extracto.startswith(p.titulo[:40]) else p.extracto
         resultado.append({
             "score": score_final(c),
             "componentes": {k: round(v * 100) for k, v in c.items()},
-            "titulo": ev.titulo if ev else p.titulo,
-            "resumen": ev.resumen if ev else extracto[:160],
-            "descripcion": ev.descripcion if ev else extracto,
-            "medio": p.medio,
-            "link": p.link,
-            "otros_medios": [m for m in h.medios if m != p.medio][:6],
-            "fecha": p.fecha.isoformat(),
-            "titulo_original": p.titulo,
+            "titulo": ev.titulo if ev else cand["titulo_original"],
+            "resumen": ev.resumen if ev else cand["extracto"][:160],
+            "descripcion": ev.descripcion if ev else cand["extracto"],
+            "medio": cand["medio"],
+            "link": cand["link"],
+            "otros_medios": [m for m in cand["medios"] if m != cand["medio"]][:6],
+            "fecha": cand["fecha"],
+            "titulo_original": cand["titulo_original"],
         })
     resultado.sort(key=lambda r: r["score"], reverse=True)
     return resultado[:TOP]
@@ -386,12 +400,14 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
 """
 
 
-def main() -> None:
-    ahora = datetime.now(timezone.utc)
+TRABAJO = RAIZ / "trabajo"
+CANDIDATAS_JSON = TRABAJO / "candidatas.json"
+EVALUACIONES_JSON = TRABAJO / "evaluaciones.json"
+
+
+def publicar(noticias: list[dict], ahora: datetime) -> None:
     dia = ahora.astimezone(ZONA)
     clave = dia.strftime("%Y-%m-%d")
-    noticias = seleccionar(ahora)
-
     DATOS.mkdir(exist_ok=True)
     (DOCS / "archivo").mkdir(parents=True, exist_ok=True)
     (DATOS / f"{clave}.json").write_text(json.dumps(noticias, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -404,6 +420,42 @@ def main() -> None:
     print(f"\nEdición {clave}:")
     for n, nota in enumerate(noticias, 1):
         print(f"  {n}. [{nota['score']:.0f}] {nota['titulo']} — {nota['medio']}")
+
+
+def main() -> None:
+    modo = sys.argv[1] if len(sys.argv) > 1 else "auto"
+    ahora = datetime.now(timezone.utc)
+
+    if modo == "juntar":
+        # Paso 1 (sin clave): deja las candidatas para que Claude las evalúe.
+        cands = seleccionar(ahora, solo_espanol=False)
+        TRABAJO.mkdir(exist_ok=True)
+        CANDIDATAS_JSON.write_text(json.dumps(cands, ensure_ascii=False, indent=2), encoding="utf-8")
+        (TRABAJO / "candidatas.txt").write_text(texto_candidatas(cands), encoding="utf-8")
+        (TRABAJO / "instrucciones.txt").write_text(
+            INSTRUCCIONES + "\nFormato de salida (JSON):\n"
+            + json.dumps(Evaluaciones.model_json_schema(), ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\n{len(cands)} candidatas en {CANDIDATAS_JSON.relative_to(RAIZ)}")
+        print(f"Escribí las evaluaciones en {EVALUACIONES_JSON.relative_to(RAIZ)} "
+              f"siguiendo trabajo/instrucciones.txt y corré: python generar.py publicar")
+
+    elif modo == "publicar":
+        # Paso 2 (sin clave): toma las evaluaciones escritas por Claude y publica.
+        cands = json.loads(CANDIDATAS_JSON.read_text(encoding="utf-8"))
+        evaluaciones = Evaluaciones.model_validate_json(EVALUACIONES_JSON.read_text(encoding="utf-8"))
+        ids = {c["id"] for c in cands}
+        faltan = ids - {ev.id for ev in evaluaciones.evaluaciones}
+        if faltan:
+            sys.exit(f"Faltan evaluaciones para las candidatas: {sorted(faltan)}")
+        publicar(armar(cands, {ev.id: ev for ev in evaluaciones.evaluaciones}), ahora)
+
+    elif modo == "auto":
+        # Todo en un paso: con API key usa Claude; sin clave, solo fuentes en español.
+        cands = seleccionar(ahora, solo_espanol=not hay_claude())
+        publicar(armar(cands, evaluar_con_claude(cands)), ahora)
+
+    else:
+        sys.exit("Uso: python generar.py [juntar | publicar]")
 
 
 if __name__ == "__main__":

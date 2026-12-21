@@ -13,15 +13,20 @@ y el link a la nota original.
 4. **Score (0-100)** = 50% importancia + 25% cobertura (cuántos medios la publican)
    + 15% reputación de la fuente + 10% recencia. Los pesos están en `PESOS` en [generar.py](generar.py).
 
-## Publicación automática (GitHub Actions + GitHub Pages)
+## Publicación automática
 
-1. Subí esta carpeta a un repositorio de GitHub.
-2. En el repo: **Settings → Secrets and variables → Actions → New repository secret**
-   con el nombre `ANTHROPIC_API_KEY` y tu API key de https://platform.claude.com.
-3. **Settings → Pages**: Source = *Deploy from a branch*, branch `main`, carpeta `/docs`.
-4. **Actions → Edición diaria → Run workflow** para publicar la primera edición.
+Una **tarea programada de Claude** en la nube corre todos los días a las 9:00 (Argentina), usa tu
+suscripción de Claude (sin API key) y sigue [TAREA_DIARIA.md](TAREA_DIARIA.md):
 
-Desde ahí corre solo todos los días a las 12:00 UTC (9:00 en Argentina). GitHub puede demorarlo unos minutos.
+1. `python generar.py juntar` lee las fuentes y deja las 25 candidatas en `trabajo/`.
+2. Claude escribe `trabajo/evaluaciones.json` (importancia, duplicados, título/resumen/descripción en español).
+3. `python generar.py publicar` calcula el score final y genera `docs/`.
+4. Hace commit y push a `main`; GitHub Pages publica la página.
+
+Las tareas se administran en https://claude.ai/code/routines.
+
+Respaldo: `python generar.py` (sin argumentos) hace todo en un paso. Con `ANTHROPIC_API_KEY` usa la
+API; sin clave, publica solo noticias de medios en español y sin resúmenes.
 
 ## Probar en tu compu
 
