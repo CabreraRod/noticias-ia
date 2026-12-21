@@ -1,0 +1,41 @@
+name: Edición diaria
+
+on:
+  schedule:
+    # 12:00 UTC = 09:00 en Argentina (UTC-3, sin horario de verano).
+    # GitHub puede demorar el disparo algunos minutos en horas pico.
+    - cron: "0 12 * * *"
+  workflow_dispatch: {}   # botón "Run workflow" para publicar a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: edicion-diaria
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Generar las 5 noticias del día
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python generar.py
+
+      - name: Publicar (commit a docs/)
+        run: |
+          git config user.name "noticias-ia-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs datos
+          git diff --cached --quiet || git commit -m "Edición $(TZ=America/Argentina/Buenos_Aires date +%F)"
+          git push

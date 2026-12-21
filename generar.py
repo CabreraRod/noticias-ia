@@ -1,0 +1,410 @@
+"""Genera la edición diaria: las 5 noticias de IA más importantes, en español.
+
+Pasos:
+  1. Lee los feeds RSS de fuentes.py (últimas 30 horas).
+  2. Agrupa artículos que cuentan la misma historia (por similitud de títulos).
+  3. Calcula un score preliminar (cobertura, fuente, recencia) y elige ~25 candidatas.
+  4. Claude evalúa la importancia de cada candidata y escribe título, resumen y
+     descripción en español.
+  5. Score final = 50% importancia (Claude) + 25% cobertura + 15% fuente + 10% recencia.
+  6. Publica docs/index.html, docs/archivo/AAAA-MM-DD.html y datos/AAAA-MM-DD.json.
+
+Uso:  python generar.py            (necesita ANTHROPIC_API_KEY para resumir en español)
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import math
+import os
+import re
+import sys
+import unicodedata
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import feedparser
+from pydantic import BaseModel, Field
+
+from fuentes import FUENTES, PESO_MEDIOS
+
+RAIZ = Path(__file__).parent
+DOCS = RAIZ / "docs"
+DATOS = RAIZ / "datos"
+ZONA = ZoneInfo(os.environ.get("ZONA_HORARIA", "America/Argentina/Buenos_Aires"))
+VENTANA_HORAS = 30
+CANDIDATAS = 25
+TOP = 5
+MODELO = "claude-opus-5-5"
+
+PESOS = {"importancia": 0.50, "cobertura": 0.25, "fuente": 0.15, "recencia": 0.10}
+
+STOPWORDS = set(
+    """a an the of to in on for and or with by from at is are was be as its it this that new
+    how why what will can says say after over into about more than his her their your our
+    el la los las de del y o en un una por para con que se su sus al es lo como más sobre ya""".split()
+)
+
+
+# --------------------------------------------------------------------------- RSS
+
+@dataclass
+class Articulo:
+    titulo: str
+    link: str
+    medio: str
+    peso_medio: float
+    fecha: datetime
+    extracto: str
+    via_agregador: bool
+    idioma: str
+
+
+@dataclass
+class Historia:
+    articulos: list[Articulo] = field(default_factory=list)
+    tokens: set[str] = field(default_factory=set)
+
+    @property
+    def principal(self) -> Articulo:
+        # Preferimos el link directo al medio (no el redirect de Google News) y el medio de más peso.
+        return max(self.articulos, key=lambda a: (not a.via_agregador, a.peso_medio, len(a.extracto)))
+
+    @property
+    def medios(self) -> list[str]:
+        vistos: dict[str, None] = {}
+        for a in sorted(self.articulos, key=lambda a: -a.peso_medio):
+            vistos.setdefault(a.medio, None)
+        return list(vistos)
+
+
+def limpiar_html(texto: str) -> str:
+    texto = re.sub(r"<[^>]+>", " ", texto or "")
+    return re.sub(r"\s+", " ", html.unescape(texto)).strip()
+
+
+def tokens_de(titulo: str) -> set[str]:
+    t = unicodedata.normalize("NFKD", titulo.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return {w for w in re.findall(r"[a-z0-9]+", t) if len(w) > 2 and w not in STOPWORDS}
+
+
+def leer_feeds(ahora: datetime) -> list[Articulo]:
+    limite = ahora - timedelta(hours=VENTANA_HORAS)
+    articulos: list[Articulo] = []
+    for nombre, url, peso, idioma in FUENTES:
+        try:
+            feed = feedparser.parse(url, agent="NoticiasIA/1.0 (+rss reader)")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! {nombre}: {e}", file=sys.stderr)
+            continue
+        n = 0
+        es_agregador = "news.google.com" in url
+        for e in feed.entries:
+            fecha_t = e.get("published_parsed") or e.get("updated_parsed")
+            if not fecha_t:
+                continue
+            fecha = datetime(*fecha_t[:6], tzinfo=timezone.utc)
+            if fecha < limite or fecha > ahora + timedelta(hours=1):
+                continue
+            titulo = limpiar_html(e.get("title", ""))
+            medio, peso_art = nombre, peso
+            if es_agregador:
+                fuente = e.get("source", {}) or {}
+                medio = fuente.get("title") or nombre
+                # Google News agrega " - Medio" al final del título.
+                if titulo.endswith(" - " + medio):
+                    titulo = titulo[: -len(" - " + medio)]
+                peso_art = PESO_MEDIOS.get(medio.lower(), 0.5)
+            if not titulo or not e.get("link"):
+                continue
+            articulos.append(Articulo(
+                titulo=titulo,
+                link=e.link,
+                medio=medio,
+                peso_medio=peso_art,
+                fecha=fecha,
+                extracto=limpiar_html(e.get("summary", ""))[:600],
+                via_agregador=es_agregador,
+                idioma=idioma,
+            ))
+            n += 1
+        print(f"  {nombre}: {n} artículos")
+    return articulos
+
+
+def agrupar(articulos: list[Articulo]) -> list[Historia]:
+    historias: list[Historia] = []
+    for a in sorted(articulos, key=lambda a: -a.peso_medio):
+        tk = tokens_de(a.titulo)
+        mejor, sim_mejor = None, 0.0
+        for h in historias:
+            inter = len(tk & h.tokens)
+            if inter < 2:
+                continue
+            sim = inter / min(len(tk), len(h.tokens) or 1)
+            if sim > sim_mejor:
+                mejor, sim_mejor = h, sim
+        if mejor and sim_mejor >= 0.5:
+            mejor.articulos.append(a)
+            mejor.tokens |= tk
+        else:
+            historias.append(Historia([a], set(tk)))
+    return historias
+
+
+# --------------------------------------------------------------------------- score
+
+def componentes(h: Historia, ahora: datetime) -> dict[str, float]:
+    n_medios = len(h.medios)
+    cobertura = min(1.0, math.log1p(n_medios) / math.log1p(8))  # 8+ medios = 1.0
+    fuente = max(a.peso_medio for a in h.articulos)
+    horas = (ahora - max(a.fecha for a in h.articulos)).total_seconds() / 3600
+    recencia = max(0.0, 1 - horas / VENTANA_HORAS)
+    return {"cobertura": cobertura, "fuente": fuente, "recencia": recencia}
+
+
+def score_final(c: dict[str, float]) -> float:
+    return round(100 * sum(PESOS[k] * c[k] for k in PESOS), 1)
+
+
+# --------------------------------------------------------------------------- Claude
+
+class Evaluacion(BaseModel):
+    id: int = Field(description="El id de la historia candidata")
+    importancia: int = Field(description="0 a 10: impacto real de la noticia en el mundo de la IA")
+    es_ia: bool = Field(description="true si la noticia trata realmente sobre inteligencia artificial")
+    duplicado_de: int | None = Field(description="id de otra candidata que cuenta la misma historia, o null")
+    titulo: str = Field(description="Título en español, claro y sin clickbait (máx. 90 caracteres)")
+    resumen: str = Field(description="Una oración en español con lo esencial (máx. 160 caracteres)")
+    descripcion: str = Field(description="2 a 4 oraciones en español: qué pasó, quiénes, por qué importa")
+
+
+class Evaluaciones(BaseModel):
+    evaluaciones: list[Evaluacion]
+
+
+INSTRUCCIONES = """Sos el editor de un boletín diario en español sobre inteligencia artificial.
+Te paso historias candidatas de las últimas 30 horas (título, medios que la cubren, extracto).
+
+Para CADA candidata devolvé una evaluación:
+- importancia (0-10): 9-10 = hito para la industria (modelo de frontera nuevo, regulación \
+importante, adquisición o inversión enorme, avance científico); 6-8 = relevante para quien sigue \
+la IA; 3-5 = de nicho; 0-2 = poco relevante, promocional, opinión o tutorial.
+- es_ia: false si la noticia no trata realmente de IA.
+- duplicado_de: si dos candidatas cuentan la misma historia, marcá la de menor calidad con el id de la otra.
+- titulo, resumen y descripcion en español neutro, fieles al extracto: no inventes datos que no estén ahí.
+"""
+
+
+def hay_claude() -> bool:
+    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+
+
+def evaluar_con_claude(candidatas: list[Historia]) -> dict[int, Evaluacion] | None:
+    if not hay_claude():
+        return None
+    import anthropic
+
+    lineas = []
+    for i, h in enumerate(candidatas):
+        p = h.principal
+        lineas.append(
+            f"[{i}] {p.titulo}\n    Medios ({len(h.medios)}): {', '.join(h.medios[:8])}\n"
+            f"    Extracto: {p.extracto or '(sin extracto)'}"
+        )
+    client = anthropic.Anthropic()
+    try:
+        resp = client.messages.parse(
+            model=MODELO,
+            max_tokens=16000,
+            output_config={"effort": "medium"},
+            system=INSTRUCCIONES,
+            messages=[{"role": "user", "content": "\n\n".join(lineas)}],
+            output_format=Evaluaciones,
+        )
+    except anthropic.APIError as e:
+        print(f"  ! Error de la API de Claude: {e}", file=sys.stderr)
+        return None
+    if resp.stop_reason != "end_turn" or resp.parsed_output is None:
+        print(f"  ! Claude no completó la evaluación (stop_reason={resp.stop_reason}).", file=sys.stderr)
+        return None
+    return {ev.id: ev for ev in resp.parsed_output.evaluaciones}
+
+
+# --------------------------------------------------------------------------- selección
+
+def seleccionar(ahora: datetime) -> list[dict]:
+    print("Leyendo feeds…")
+    articulos = leer_feeds(ahora)
+    if not hay_claude():
+        # Sin Claude no se puede traducir: para que la página salga en español
+        # se usan solo los medios que publican en español.
+        print("  ! Sin ANTHROPIC_API_KEY: se usan solo fuentes en español, sin evaluar importancia.",
+              file=sys.stderr)
+        articulos = [a for a in articulos if a.idioma == "es"]
+    historias = agrupar(articulos)
+    print(f"{len(articulos)} artículos → {len(historias)} historias")
+
+    # Preselección sin Claude (importancia neutra 0.5).
+    def preliminar(h: Historia) -> float:
+        return score_final({**componentes(h, ahora), "importancia": 0.5})
+
+    candidatas = sorted(historias, key=preliminar, reverse=True)[:CANDIDATAS]
+    evals = evaluar_con_claude(candidatas)
+
+    resultado = []
+    for i, h in enumerate(candidatas):
+        c = componentes(h, ahora)
+        ev = evals.get(i) if evals else None
+        if evals is not None:
+            if ev is None or not ev.es_ia or ev.duplicado_de is not None:
+                continue
+            c["importancia"] = max(0, min(10, ev.importancia)) / 10
+        else:
+            c["importancia"] = 0.5
+        p = h.principal
+        extracto = "" if p.extracto.startswith(p.titulo[:40]) else p.extracto
+        resultado.append({
+            "score": score_final(c),
+            "componentes": {k: round(v * 100) for k, v in c.items()},
+            "titulo": ev.titulo if ev else p.titulo,
+            "resumen": ev.resumen if ev else extracto[:160],
+            "descripcion": ev.descripcion if ev else extracto,
+            "medio": p.medio,
+            "link": p.link,
+            "otros_medios": [m for m in h.medios if m != p.medio][:6],
+            "fecha": p.fecha.isoformat(),
+            "titulo_original": p.titulo,
+        })
+    resultado.sort(key=lambda r: r["score"], reverse=True)
+    return resultado[:TOP]
+
+
+# --------------------------------------------------------------------------- HTML
+
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+DIAS = "lunes martes miércoles jueves viernes sábado domingo".split()
+
+
+def fecha_larga(d: datetime) -> str:
+    return f"{DIAS[d.weekday()].capitalize()} {d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str) -> str:
+    e = html.escape
+    tarjetas = []
+    for n, nota in enumerate(noticias, 1):
+        c = nota["componentes"]
+        otros = (f'<p class="otros">También en: {e(", ".join(nota["otros_medios"]))}</p>'
+                 if nota["otros_medios"] else "")
+        tarjetas.append(f"""
+    <article class="nota">
+      <div class="rango">{n}</div>
+      <div class="cuerpo">
+        <div class="meta"><span class="medio">{e(nota["medio"])}</span>
+          <span class="score" title="Importancia {c['importancia']} · Cobertura {c['cobertura']} · Fuente {c['fuente']} · Recencia {c['recencia']}">Score {nota["score"]:.0f}</span></div>
+        <h2><a href="{e(nota["link"])}" target="_blank" rel="noopener">{e(nota["titulo"])}</a></h2>
+        <p class="resumen">{e(nota["resumen"])}</p>
+        <p class="desc">{e(nota["descripcion"])}</p>
+        <div class="barras">
+          {''.join(f'<span><i style="width:{c[k]}%"></i>{k.capitalize()}</span>' for k in PESOS)}
+        </div>
+        {otros}
+        <a class="leer" href="{e(nota["link"])}" target="_blank" rel="noopener">Leer en {e(nota["medio"])} →</a>
+      </div>
+    </article>""")
+    if not tarjetas:
+        tarjetas.append('<p class="vacio">Hoy no se encontraron noticias. Volvé mañana.</p>')
+    enlaces = "".join(
+        f'<li><a href="{prefijo}archivo/{d}.html">{fecha_larga(datetime.fromisoformat(d))}</a></li>'
+        for d in archivo[:30]
+    )
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA del día · {fecha_larga(dia)}</title>
+<meta name="description" content="Las 5 noticias más importantes de inteligencia artificial del día, en español.">
+<style>
+  :root {{ --bg:#000; --card:#07100a; --ink:#e4f7ea; --muted:#7ea58a; --line:#163322; --accent:#22e36b; --accent-dim:#0f6b33;
+          --mono:ui-monospace,"Cascadia Code",Consolas,monospace; }}
+  * {{ box-sizing:border-box; }}
+  html {{ color-scheme:dark; }}
+  body {{ margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+         background-image:radial-gradient(ellipse 80% 40% at 50% 0%, rgba(34,227,107,.10), transparent 70%); background-repeat:no-repeat; }}
+  ::selection {{ background:var(--accent); color:#000; }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:56px 20px 64px; }}
+  header .tag {{ font-family:var(--mono); color:var(--accent); font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; margin:0 0 10px; }}
+  header h1 {{ font-size:2.4rem; line-height:1.12; margin:0 0 8px; letter-spacing:-.02em; }}
+  header h1 span {{ color:var(--accent); text-shadow:0 0 24px rgba(34,227,107,.45); }}
+  header p {{ margin:0; color:var(--muted); font-family:var(--mono); font-size:.88rem; }}
+  .nota {{ display:flex; gap:18px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin-top:20px;
+          transition:border-color .2s, box-shadow .2s; }}
+  .nota:hover {{ border-color:var(--accent-dim); box-shadow:0 0 0 1px var(--accent-dim), 0 0 32px rgba(34,227,107,.08); }}
+  .rango {{ font-family:var(--mono); font-size:1.7rem; font-weight:700; color:var(--accent); min-width:32px; text-shadow:0 0 16px rgba(34,227,107,.5); }}
+  .cuerpo {{ flex:1; min-width:0; }}
+  .meta {{ display:flex; justify-content:space-between; gap:12px; font-size:.82rem; color:var(--muted); font-family:var(--mono); }}
+  .medio {{ text-transform:uppercase; letter-spacing:.08em; font-weight:600; color:var(--accent); }}
+  .score {{ font-variant-numeric:tabular-nums; border:1px solid var(--accent-dim); color:var(--accent); border-radius:99px; padding:0 10px; cursor:help; }}
+  h2 {{ font-size:1.3rem; line-height:1.3; margin:6px 0 8px; }}
+  h2 a {{ color:inherit; text-decoration:none; }} h2 a:hover {{ color:var(--accent); }}
+  .resumen {{ font-weight:600; margin:0 0 6px; }}
+  .desc {{ margin:0 0 12px; color:var(--ink); opacity:.88; }}
+  .barras {{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; font-size:.72rem; color:var(--muted); margin-bottom:10px; }}
+  .barras span {{ position:relative; display:block; padding-top:7px; }}
+  .barras span::before {{ content:""; position:absolute; top:0; left:0; right:0; height:4px; border-radius:2px; background:var(--line); }}
+  .barras i {{ position:absolute; top:0; left:0; height:4px; border-radius:2px; background:var(--accent); box-shadow:0 0 8px rgba(34,227,107,.6); }}
+  .metodo strong, .archivo strong {{ color:var(--ink); }}
+  .otros {{ font-size:.85rem; color:var(--muted); margin:0 0 8px; }}
+  .leer {{ color:var(--accent); font-weight:600; text-decoration:none; font-size:.95rem; }}
+  .metodo, .archivo {{ margin-top:40px; color:var(--muted); font-size:.9rem; }}
+  .archivo ul {{ columns:2; padding-left:18px; }} .archivo a {{ color:var(--accent); }}
+  .vacio {{ margin-top:30px; color:var(--muted); }}
+  @media (max-width:560px) {{ .nota {{ flex-direction:column; gap:4px; }} .barras {{ grid-template-columns:repeat(2,1fr); }} }}
+</style>
+</head>
+<body><div class="wrap">
+  <header>
+    <p class="tag">&gt; Inteligencia artificial · edición diaria</p>
+    <h1>Las <span>5 noticias</span> de IA del día</h1>
+    <p>{fecha_larga(dia)} · actualizado a las {dia:%H:%M} (hora de Argentina)</p>
+  </header>
+  {''.join(tarjetas)}
+  <section class="metodo">
+    <strong>¿Cómo se elige?</strong> Cada día se leen {len(FUENTES)} fuentes y se agrupan los artículos que cuentan
+    la misma historia. Score (0-100) = 50% importancia (evaluada por Claude) + 25% cobertura (cuántos medios la publican)
+    + 15% reputación de la fuente + 10% recencia. Los resúmenes son generados automáticamente; el link lleva a la nota original.
+  </section>
+  <section class="archivo"><strong>Ediciones anteriores</strong><ul>{enlaces}</ul></section>
+</div></body>
+</html>
+"""
+
+
+def main() -> None:
+    ahora = datetime.now(timezone.utc)
+    dia = ahora.astimezone(ZONA)
+    clave = dia.strftime("%Y-%m-%d")
+    noticias = seleccionar(ahora)
+
+    DATOS.mkdir(exist_ok=True)
+    (DOCS / "archivo").mkdir(parents=True, exist_ok=True)
+    (DATOS / f"{clave}.json").write_text(json.dumps(noticias, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    archivo = sorted((p.stem for p in DATOS.glob("*.json")), reverse=True)
+    (DOCS / "archivo" / f"{clave}.html").write_text(render(noticias, dia, archivo, "../"), encoding="utf-8")
+    (DOCS / "index.html").write_text(render(noticias, dia, archivo, ""), encoding="utf-8")
+    (DOCS / ".nojekyll").touch()
+
+    print(f"\nEdición {clave}:")
+    for n, nota in enumerate(noticias, 1):
+        print(f"  {n}. [{nota['score']:.0f}] {nota['titulo']} — {nota['medio']}")
+
+
+if __name__ == "__main__":
+    main()
