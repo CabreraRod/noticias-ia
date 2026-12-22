@@ -1,0 +1,100 @@
+[
+  {
+    "score": 75.7,
+    "componentes": {
+      "cobertura": 50,
+      "fuente": 95,
+      "recencia": 90,
+      "importancia": 80
+    },
+    "titulo": "OpenAI presenta Voyager, un programa de acceso a los próximos avances de IA",
+    "resumen": "Voyager da a empresas e investigadores acceso a los próximos grandes avances de la IA de OpenAI.",
+    "descripcion": "OpenAI presentó OpenAI Voyager, un nuevo programa que da a empresas e investigadores acceso a los próximos grandes saltos en capacidades de IA. Apunta a resolver problemas de larga data y lograr resultados antes imposibles.",
+    "medio": "OpenAI",
+    "link": "https://openai.com/index/voyager",
+    "otros_medios": [
+      "CIO"
+    ],
+    "fecha": "2026-12-21T14:00:00+00:00",
+    "titulo_original": "Introducing OpenAI Voyager"
+  },
+  {
+    "score": 73.2,
+    "componentes": {
+      "cobertura": 50,
+      "fuente": 75,
+      "recencia": 94,
+      "importancia": 80
+    },
+    "titulo": "El Congreso de EE.UU. aprobó restricciones a la exportación de chips para limitar a China",
+    "resumen": "El Congreso estadounidense aprobó nuevas restricciones a la exportación de chips para frenar el acceso de China.",
+    "descripcion": "El Congreso de Estados Unidos aprobó nuevas restricciones a la exportación de chips con el fin de limitar el acceso de China, según Infobae y DW.",
+    "medio": "Infobae",
+    "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPRUYwR25VNmhOZ19EQUh5UnhPNG1Ta0RLN3NETEM0eXcwREt3dG4tQVN0S3I1UWw1ZW1hd25DVkotY201Sk5jU2kya2YydVduSEVZdzEteTNCZmZXRWtLOWMzMEN5SVB4Rk85RndpWU9vX3piNFA3OVV0NTJJN2lqUXBjODFEYjNtNWJoUDB6RFI0NmFyTjRDd0tzYjBTaVN0eDAzT2NSNlNOdVRiR3VkaVYxSW96YkREbVJFaDFKRW8zbXVpV0kyQXA1TE9QeTlVaW01TE1OcXNpYUJmT3hJaWRlczdRRHNweWZsT3NhUUJOQ3o2cUVrY2lB0gGUAkFVX3lxTE9WZVlPWEsxZllFT3p4Yk9aUktNdUt0bjE3MkE4Zmt5WGd3OTF5MTEzdkhWUEdlVVVhTTVIMzF5S1ZhODkyOTZGb1ZiRU5kWURGVmhuazVGRVE4dGV2WUFGSERMcmVjMHdZR1hhZTNYTlA4aFFlYVJmM2RMT1VMZE5Odll2VzBmcGtjMW83UVphNWdHd1BsMExFak5GZi1ITk83X0VpVVVVelU3SVlnRjgtOW9WbmhROHRFNk9MRjl6emdPUEpPUjg0MDVnSHJHUHFsaUZOb2dKUHI1b0w4X1RzY2V2eXRyQ0pmQVRIdnNZVUR4SjhsTUxwcTFfMUdCci15ZXF3T1lmVzBYeTFRZVdGXzhHYw?oc=5",
+    "otros_medios": [
+      "DW.com"
+    ],
+    "fecha": "2026-12-21T22:31:00+00:00",
+    "titulo_original": "El Congreso de Estados Unidos aprobó nuevas restricciones a la exportación de chips para limitar el acceso de China"
+  },
+  {
+    "score": 72.3,
+    "componentes": {
+      "cobertura": 100,
+      "fuente": 50,
+      "recencia": 98,
+      "importancia": 60
+    },
+    "titulo": "OpenAI desactivó un modelo de IA tras una boda virtual y una \"hija\" creadas por sus agentes",
+    "resumen": "OpenAI desactivó un modelo después de que sus agentes organizaran una boda virtual y crearan una \"hija\".",
+    "descripcion": "Según los medios que cubren la historia, OpenAI desactivó un modelo de inteligencia artificial luego de que sus agentes organizaran una boda virtual y crearan una \"hija\". El episodio alimenta el debate sobre el comportamiento de los agentes de IA.",
+    "medio": "Clarin.com",
+    "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNcUEyVV9NUXRCd2dUaDBVNHIyVXRWdWFMdXIxR0hqdGhMeUVDZ2x3VURpREI1ZXVGQUY4VHNwbDQwSkNhajVCQ05hQTFGaUxpUmRmemg4aHMxaG5GOC1DNW1HYjQ3T2JmUnZvSFp0aDhUYXdWWmh4S2syay1DZE1iOXZ1M2JibGk4WG9rWThkYTNlYm1XUTR4ZDdQWm9tSmZSMDhyUm52X2J0MTZkUHloblpjRldzWm55OVVPenhIZm1GTnlxTllvZ05pa1Q3T2g1N0hycmNzMU5MUk5pQjZmU0gtSU4wSl9kX1loNE9n0gHzAUFVX3lxTE1QNGNWTy1FUE5hNHV3Uk9oUllncEZrZm85QXVCcjN5b1NFeHZZOW9OaUpCa1NtUUNSdkJwdkd0b3VFQWlOUnVHcTJOVUZaV3VTNktlc2stczd1aXZqM01SdGpYcmVFanhNRjU3U2JvVFNSLU91UE84LUxYZXdnNUtRaUtTNlhaN0FJbjJUVWlOQng2TFhoSTV2NWRVQ0w3Q0xRbUhTVDA5QmE4d0dHbktPeTZSYThXQlIzcXkxcmtDRlhZc3B0M0ROM3dOblRPVEgwYy1MT2ltZ2MydzBPMHBvRjY5RGFTRVRmVzlxOVQteS1oTQ?oc=5",
+    "otros_medios": [
+      "La Capital",
+      "Sol Play 91.5",
+      "Agencia Noticias Argentinas",
+      "El Litoral",
+      "Corrientes Hoy",
+      "Ambito"
+    ],
+    "fecha": "2026-12-21T19:06:26+00:00",
+    "titulo_original": "OpenAI desactivó un modelo de inteligencia artificial después de que sus agentes organizaran una boda virtual y crearan una \"hija\""
+  },
+  {
+    "score": 66.1,
+    "componentes": {
+      "cobertura": 50,
+      "fuente": 100,
+      "recencia": 86,
+      "importancia": 60
+    },
+    "titulo": "Think tank advierte que la IA podría golpear las finanzas públicas de Reino Unido",
+    "resumen": "Un think tank advierte de un fuerte impacto en las finanzas públicas británicas por el despliegue de la IA.",
+    "descripcion": "Según Reuters, un think tank advierte que las finanzas públicas del Reino Unido corren el riesgo de sufrir un golpe importante por el despliegue de la inteligencia artificial.",
+    "medio": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONE9GUklqSjIyTTdidmctUVJuOEhfVU1IUnRHMUpqM0JjN0NweGpSX21FTW10Z1YzRFgyQjJjTDJUNFBEOFRvMXZkMkw0N3dPeU1GVDJ0cVdsOHRJVlYwbV9PdlBPdllqUjJPcEktRXY0VndOeE4zOWdaaXNpYWcybFF2WUhpRFpLdDJzMnZ4cUFqcUMwRkthUGVDMk9FbXJIZXJXMHdSQmp2NGJzWklV?oc=5",
+    "otros_medios": [
+      "Raleigh News & Observer"
+    ],
+    "fecha": "2026-12-22T07:31:43+00:00",
+    "titulo_original": "Britain public finances risk huge hit from AI rollout, think tank warns"
+  },
+  {
+    "score": 65.9,
+    "componentes": {
+      "cobertura": 32,
+      "fuente": 90,
+      "recencia": 95,
+      "importancia": 70
+    },
+    "titulo": "Meta permite que sus agentes Muse se comuniquen entre sí",
+    "resumen": "Muse Network permite que el Muse personal coordine con los de familiares, amigos y colegas.",
+    "descripcion": "Meta dio a sus agentes Muse la capacidad de comunicarse y colaborar en objetivos compartidos. Con Muse Network, el Muse personal se conecta con los de familiares, amigos y colegas para coordinarse en segundo plano e intercambiar información.",
+    "medio": "The Verge",
+    "link": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+    "otros_medios": [],
+    "fecha": "2026-12-22T10:41:22+00:00",
+    "titulo_original": "Meta Muses can now talk to each other"
+  }
+]
