@@ -43,7 +43,7 @@ body{{width:1080px;height:1350px;overflow:hidden;background:{t['bg']};background
 h1{{font-size:84px;line-height:1.02;letter-spacing:-.025em;font-weight:700}}
 h1 span{{color:{t['accent']}}}
 h2{{font-size:62px;line-height:1.08;letter-spacing:-.02em;font-weight:700}}
-.res{{font-size:36px;line-height:1.38;color:{t['ink']};opacity:.86}}
+.res{{font-size:40px;line-height:1.38;color:{t['ink']};opacity:.86}}
 .meta{{display:flex;gap:18px;align-items:center;font-size:26px;text-transform:uppercase;letter-spacing:.08em}}
 .medio{{color:{t['accent']};font-weight:700}}
 .pill{{border:2px solid {t['accent']};color:{t['accent']};border-radius:99px;padding:6px 20px;font-weight:700}}
@@ -52,6 +52,12 @@ h2{{font-size:62px;line-height:1.08;letter-spacing:-.02em;font-weight:700}}
 .barras b i{{position:absolute;inset:0 auto 0 0;background:{t['accent']}}}
 .ilus{{width:920px;height:520px;border-radius:28px;object-fit:cover;border:2px solid {t['line']}}}
 """
+
+
+def corto(texto, largo=46):
+    if len(texto) <= largo:
+        return texto
+    return texto[:largo].rsplit(" ", 1)[0].rstrip(",.:;") + "…"
 
 
 def pagina(t, cuerpo, n, total, fecha_corta):
@@ -72,25 +78,25 @@ def main():
     notas = json.load(open(ruta, encoding="utf-8"))[:5]
     d = date.fromisoformat(dia)
     corta = f"{d.day} {MESES[d.month - 1][:3]} {d.year}"
-    larga = f"{DIAS[d.weekday()]} {d.day} de {MESES[d.month - 1]}"
+    larga = f"{DIAS[d.weekday()]} {d.day} de {MESES[d.month - 1]}".capitalize()
     e = html.escape
     total = len(notas) + 2
     import os
     os.makedirs(salida, exist_ok=True)
     slides = []
 
-    retrato = (f'<img src="{e(foto)}" style="position:absolute;right:-60px;bottom:0;width:820px;height:1000px;'
-               f'object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(to left,#000 55%,transparent),'
-               f'linear-gradient(to top,transparent,#000 25%);-webkit-mask-composite:source-in;'
-               f'mask-image:linear-gradient(to left,#000 55%,transparent);opacity:.95">' if foto else "")
-    temas = "".join(f'<li style="margin-bottom:14px"><span class="medio mono">0{i}</span> {e(n["titulo"][:48])}{"…" if len(n["titulo"]) > 48 else ""}</li>'
+    retrato = (f'<img src="{e(foto)}" style="position:absolute;right:0;bottom:0;width:720px;height:1120px;'
+               f'object-fit:cover;object-position:58% 20%">'
+               f'<div style="position:absolute;inset:0;background:linear-gradient(to right,{t["bg"]} 36%,transparent 72%),'
+               f'linear-gradient(to top,{t["bg"]} 2%,transparent 22%)"></div>' if foto else "")
+    temas = "".join(f'<li style="margin-bottom:14px"><span class="medio mono">0{i}</span> {e(corto(n["titulo"]))}</li>'
                     for i, n in enumerate(notas, 1))
     slides.append(f"""{retrato}
-<div style="position:absolute;top:190px;left:80px;width:640px">
-  <p class="mono" style="font-size:28px;color:{t['muted']};margin-bottom:26px;text-transform:capitalize">{larga}</p>
+<div style="position:absolute;top:190px;left:80px;width:600px">
+  <p class="mono" style="font-size:28px;color:{t['muted']};margin-bottom:26px">{larga}</p>
   <h1>Las <span>5 noticias</span> de IA más importantes de hoy</h1>
 </div>
-<ul style="position:absolute;left:80px;bottom:170px;width:600px;list-style:none;padding:0;font-size:27px;line-height:1.3">{temas}</ul>
+<ul style="position:absolute;left:80px;bottom:170px;width:540px;list-style:none;padding:0;font-size:28px;line-height:1.3">{temas}</ul>
 <div class="mono" style="position:absolute;right:80px;bottom:120px;font-size:28px;color:{t['accent']};font-weight:700">Deslizá →</div>""")
 
     for i, n in enumerate(notas, 1):
@@ -98,7 +104,7 @@ def main():
         barras = "".join(f'<div><b><i style="width:{c[k]}%"></i></b>{k.capitalize()}</div>'
                          for k in ("importancia", "cobertura", "fuente", "recencia"))
         ilus = f'<img class="ilus" src="{e(imgs[i])}" style="margin-bottom:44px">' if i in imgs else ""
-        tam = "56px" if ilus else "62px"
+        tam = "56px" if ilus else "70px"
         slides.append(f"""
 <div style="position:absolute;top:150px;left:80px;right:80px;bottom:150px;display:flex;flex-direction:column;justify-content:{'flex-start' if ilus else 'center'}">
   {ilus}
