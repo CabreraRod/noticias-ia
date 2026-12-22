@@ -1,4 +1,4 @@
-// Pasa cada slide-NN.html de una carpeta a PNG de 1080x1350.  Uso: node render.js CARPETA/
+// Pasa cada slide-NN.html de una carpeta a JPG de 1080x1350.  Uso: node render.js CARPETA/
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +10,7 @@ const path = require("path");
   for (const f of fs.readdirSync(dir).filter((f) => /^slide-\d+\.html$/.test(f)).sort()) {
     await page.goto("file://" + path.join(dir, f), { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: path.join(dir, f.replace(".html", ".png")) });
+    await page.screenshot({ path: path.join(dir, f.replace(".html", ".jpg")), type: "jpeg", quality: 90 });
     console.log("ok", f);
   }
   await browser.close();

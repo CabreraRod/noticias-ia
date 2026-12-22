@@ -37,6 +37,8 @@ Vos sos el editor: el script junta las noticias y calcula el score; vos evaluás
    ```
    Si el push es rechazado porque `main` cambió, hacé `git pull --rebase origin main` y volvé a pushear.
    Publicar en `main` es lo que actualiza la página: no abras un pull request.
+8. **Carrusel para Instagram y Facebook.** Seguí la sección "Carrusel del día" de abajo. Si falla, la
+   edición ya quedó publicada: informá qué falló y no reintentes más de una vez.
 
 ## Video de Lucía
 
@@ -45,7 +47,7 @@ las 4 noticias de mayor score de los últimos 4 días. Se hace con el conector *
 30 s con el modelo Muse (1 crédito por segundo, **60 créditos por video**) que después se unen.
 
 **Tope de gasto:** como máximo 4 generaciones de video por día (120 créditos). Nunca uses otro modelo,
-otra duración ni lipsync, y no generes imágenes ni audios.
+otra duración ni lipsync, y en esta sección no generes imágenes ni audios.
 
 1. Leé `trabajo/video.json` (las 4 noticias, ya ordenadas por score).
 2. Escribí `trabajo/guion.json` en español neutro, con lo que Lucía va a decir:
@@ -94,10 +96,39 @@ otra duración ni lipsync, y no generes imágenes ni audios.
    `python video.py registrar '<url de media_confirm>'`.
 9. Volvé a correr `python generar.py publicar`: así la portada muestra el video nuevo.
 
+## Carrusel del día
+
+Todos los días se arma un carrusel de 7 imágenes de 1080x1350 (portada con Lucía, una imagen por cada
+noticia y cierre) más el texto de la publicación. Queda en `docs/carrusel/AAAA-MM-DD/`, desde donde se
+publica en Instagram y Facebook. Solo la noticia 1 lleva una ilustración hecha con IA: **1 crédito por
+día**, como máximo 2 intentos.
+
+1. **Ilustración de la noticia 1.** Con `generate_image` de higgsfield: `model` `auto`, `use_case`
+   `illustration`, `aspect_ratio` `16:9`, `count` 1. El `prompt` va en inglés: describí con una escena
+   visual y simbólica de qué trata la noticia 1 de hoy y terminá con este texto exacto:
+   `Editorial illustration, cinematic, moody, black background with neon green (#22e36b) light accents, high contrast, minimal, no text, no letters, no logos, no real people.`
+   No muestres personas reales ni marcas. Esperá con `jobs_wait` y guardá la `result_url`. Si falla
+   dos veces, seguí sin ilustración (en el paso 2 usá `-` en lugar de la URL).
+2. **Armar las imágenes** en el sandbox de higgsfield (`sandbox_exec`, `timeout_seconds` 120):
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/CabreraRod/noticias-ia/main/herramientas/armar_carrusel.sh | bash -s AAAA-MM-DD '<result_url o ->'
+   ```
+   Mirá la vista previa (`image_paths`: `carrusel/vista.jpg`): no tiene que haber texto cortado ni encimado.
+3. **Traerlas al repo:**
+   - Llamá a `media_upload` con `filename` `carrusel-AAAA-MM-DD.zip`.
+   - Hacé el PUT desde el sandbox: `curl -sf -X PUT -H 'Content-Type: <content_type>' --upload-file carrusel/AAAA-MM-DD.zip '<upload_url>'`.
+   - Confirmalo con `media_confirm` (`type` `file`).
+   - Descargá el zip con la `url` y descomprimilo en `docs/carrusel/AAAA-MM-DD/`:
+     ```
+     curl -fsSL -o /tmp/carrusel.zip '<url>'
+     python -c "import zipfile,sys; zipfile.ZipFile('/tmp/carrusel.zip').extractall(sys.argv[1])" docs/carrusel/AAAA-MM-DD
+     ```
+4. Subilo: `git add docs/carrusel && git commit -m "Carrusel AAAA-MM-DD" && git push origin HEAD:main`.
+
 ## No hagas
 
 - No modifiques `generar.py`, `video.py`, `fuentes.py`, `herramientas/`, este archivo ni el workflow.
 - No subas la carpeta `trabajo/` (está en `.gitignore`).
 
 Al terminar, respondé con las 5 noticias publicadas (título y score) o con el error que impidió publicar.
-Si hoy tocaba video, agregá también si se publicó, cuántos créditos gastó y cuántos quedan.
+Si hoy tocaba video, agregá también si se publicó. Informá si el carrusel quedó listo, los créditos gastados y cuántos quedan.

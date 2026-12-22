@@ -4,8 +4,8 @@ Uso:  python3 carrusel.py edicion.json AAAA-MM-DD ESTILO SALIDA/ [--foto URL] [-
       ESTILO: terminal | claro
       --img 1=URL agrega una ilustración arriba de la noticia 1 (variante con imagen IA).
 
-Escribe SALIDA/slide-01.html ... slide-07.html (portada, 5 noticias, cierre).
-Para pasarlas a PNG: node render.js SALIDA/  (usa Playwright + Chromium).
+Escribe SALIDA/slide-01.html ... slide-07.html (portada, 5 noticias, cierre) y SALIDA/texto.txt
+(el texto de la publicación). Para pasarlas a JPG: node render.js SALIDA/  (Playwright + Chromium).
 """
 
 import html
@@ -51,7 +51,7 @@ h2{{font-size:62px;line-height:1.08;letter-spacing:-.02em;font-weight:700}}
 .barras{{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;font-size:22px;color:{t['muted']}}}
 .barras b{{display:block;height:8px;border-radius:4px;background:{t['line']};margin-bottom:10px;position:relative;overflow:hidden}}
 .barras b i{{position:absolute;inset:0 auto 0 0;background:{t['accent']}}}
-.ilus{{width:920px;height:520px;border-radius:28px;object-fit:cover;border:2px solid {t['line']}}}
+.ilus{{width:920px;height:420px;border-radius:28px;object-fit:cover;border:2px solid {t['line']}}}
 """
 
 
@@ -122,6 +122,14 @@ def main():
   <div class="mono" style="font-size:40px;font-weight:700;color:{t['accent']};margin-bottom:18px">iadeldia.vercel.app</div>
   <div class="mono" style="font-size:28px;color:{t['muted']}">Link en la bio · Seguinos para no perderte nada</div>
 </div>""")
+
+    numeros = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
+    texto = (f"🤖 Las 5 noticias de IA más importantes de hoy, {larga[0].lower() + larga[1:]}:\n\n"
+             + "\n".join(f"{numeros[i]} {n['titulo']}" for i, n in enumerate(notas))
+             + "\n\n👉 Resúmenes y links a cada medio en iadeldia.vercel.app (link en la bio)"
+             + "\n\n#InteligenciaArtificial #IA #NoticiasIA #Tecnología #IAdelDía")
+    with open(f"{salida}/texto.txt", "w", encoding="utf-8") as f:
+        f.write(texto + "\n")
 
     for k, cuerpo in enumerate(slides, 1):
         with open(f"{salida}/slide-{k:02d}.html", "w", encoding="utf-8") as f:
