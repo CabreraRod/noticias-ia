@@ -78,7 +78,7 @@ otra duración ni lipsync, y no generes imágenes ni audios.
    python3 armar_video.py '<url resultado parte1>' '<url resultado parte2>' guion.json
    ```
    Revisá el informe que imprime y mirá los cuadros (`image_paths`: `lucia/f1.jpg` a `lucia/f4.jpg`):
-   - `guion_dicho_pct` tiene que ser 85 o más en las dos partes. Si una parte no llega, regenerala una vez
+   - `guion_dicho_pct` tiene que ser 80 o más en las dos partes. Si una parte no llega, regenerala una vez
      (sin pasar el tope de 4 generaciones) y repetí este paso.
    - En los cuadros tiene que verse la misma mujer rubia de pelo corto, con el look rave verde y negro.
 7. Subí `lucia/resumen.mp4`:

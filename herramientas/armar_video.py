@@ -24,10 +24,16 @@ from faster_whisper import WhisperModel
 MARGEN = {"parte1": 0.25, "parte2": 0.8}  # segundos después de la última palabra (parte2: deja el saludo final)
 
 
+NUMEROS = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince "
+           "dieciseis diecisiete dieciocho diecinueve veinte").split()
+
+
 def normalizar(texto):
+    """Palabras sin tildes; las cifras chicas que escribe whisper ("5") pasan a letras ("cinco")."""
     t = unicodedata.normalize("NFKD", texto.lower())
     t = "".join(c for c in t if not unicodedata.combining(c))
-    return re.findall(r"[a-z0-9]+", t)
+    return [NUMEROS[int(w)] if w.isdigit() and int(w) < len(NUMEROS) else w
+            for w in re.findall(r"[a-z0-9]+", t)]
 
 
 def duracion(archivo):
