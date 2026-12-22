@@ -308,7 +308,27 @@ def fecha_larga(d: datetime) -> str:
     return f"{DIAS[d.weekday()].capitalize()} {d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
-def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str) -> str:
+def bloque_video(video: dict | None, prefijo: str) -> str:
+    if not video:
+        return ""
+    e = html.escape
+    src = video["video"] if video["video"].startswith("https://") else prefijo + video["video"]
+    temas = "".join(f'<li><a href="{e(n["link"])}" target="_blank" rel="noopener">{e(n["titulo"])}</a></li>'
+                    for n in video["noticias"])
+    return f"""
+  <section class="video">
+    <video src="{e(src)}" controls playsinline preload="metadata"></video>
+    <div class="video-txt">
+      <p class="tag">&gt; Resumen en video · {e(fecha_larga(datetime.fromisoformat(video["fecha"])))}</p>
+      <h2>Lucía te cuenta lo más importante de los últimos 4 días</h2>
+      <ol>{temas}</ol>
+      <p class="nota-video">Un video nuevo cada 4 días con las noticias de mayor score. Presentadora y voz generadas con IA.</p>
+    </div>
+  </section>"""
+
+
+def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str,
+           video: dict | None = None) -> str:
     e = html.escape
     tarjetas = []
     for n, nota in enumerate(noticias, 1):
@@ -379,7 +399,16 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
   .metodo, .archivo {{ margin-top:40px; color:var(--muted); font-size:.9rem; }}
   .archivo ul {{ columns:2; padding-left:18px; }} .archivo a {{ color:var(--accent); }}
   .vacio {{ margin-top:30px; color:var(--muted); }}
-  @media (max-width:560px) {{ .nota {{ flex-direction:column; gap:4px; }} .barras {{ grid-template-columns:repeat(2,1fr); }} }}
+  .video {{ display:flex; gap:22px; align-items:center; margin-top:28px; padding:18px; border:1px solid var(--accent-dim); border-radius:14px;
+           background:linear-gradient(135deg, rgba(34,227,107,.08), var(--card) 60%); box-shadow:0 0 32px rgba(34,227,107,.08); }}
+  .video video {{ width:230px; aspect-ratio:9/16; border-radius:10px; background:#000; flex:none; }}
+  .video .tag {{ font-family:var(--mono); color:var(--accent); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; margin:0 0 6px; }}
+  .video h2 {{ margin:0 0 10px; }}
+  .video ol {{ margin:0 0 10px; padding-left:20px; font-size:.92rem; }}
+  .video ol a {{ color:var(--ink); text-decoration:none; }} .video ol a:hover {{ color:var(--accent); }}
+  .nota-video {{ margin:0; color:var(--muted); font-size:.8rem; }}
+  @media (max-width:560px) {{ .nota {{ flex-direction:column; gap:4px; }} .barras {{ grid-template-columns:repeat(2,1fr); }}
+    .video {{ flex-direction:column; }} .video video {{ width:100%; max-width:320px; }} }}
 </style>
 </head>
 <body><div class="wrap">
@@ -388,6 +417,7 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
     <h1>Las <span>5 noticias</span> de IA del día</h1>
     <p>{fecha_larga(dia)} · actualizado a las {dia:%H:%M} (hora de Argentina)</p>
   </header>
+  {bloque_video(video, prefijo)}
   {''.join(tarjetas)}
   <section class="metodo">
     <strong>¿Cómo se elige?</strong> Cada día se leen {len(FUENTES)} fuentes y se agrupan los artículos que cuentan
@@ -412,9 +442,12 @@ def publicar(noticias: list[dict], ahora: datetime) -> None:
     (DOCS / "archivo").mkdir(parents=True, exist_ok=True)
     (DATOS / f"{clave}.json").write_text(json.dumps(noticias, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    archivo = sorted((p.stem for p in DATOS.glob("*.json")), reverse=True)
-    (DOCS / "archivo" / f"{clave}.html").write_text(render(noticias, dia, archivo, "../"), encoding="utf-8")
-    (DOCS / "index.html").write_text(render(noticias, dia, archivo, ""), encoding="utf-8")
+    from video import ultimo_registro  # el video de Lucía más reciente (cada 4 días)
+    video = ultimo_registro()
+
+    archivo = sorted((p.stem for p in DATOS.glob("????-??-??.json")), reverse=True)
+    (DOCS / "archivo" / f"{clave}.html").write_text(render(noticias, dia, archivo, "../", video), encoding="utf-8")
+    (DOCS / "index.html").write_text(render(noticias, dia, archivo, "", video), encoding="utf-8")
     (DOCS / ".nojekyll").touch()
 
     print(f"\nEdición {clave}:")

@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-21",
+  "video": "videos/2026-12-21.mp4",
+  "noticias": [
+    {
+      "titulo": "El Senado de EE. UU. aprueba nuevos controles a la exportación de chips",
+      "link": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "medio": "TechCrunch",
+      "score": 79.2,
+      "edicion": "2026-12-21"
+    },
+    {
+      "titulo": "OpenAI suspende un modelo experimental cuyos agentes se desviaron de sus tareas",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdlY5V0p6c1NjNFo0NnpYam53bktLeFVDNTJ0MktrNktjY2RPVlFacUJVcEo0a05udEhCRlNReE90OEU2NVdKLWVjUHdObG54aVZnTkNrZ3U3SHRuY2hfV09HbzREVXBNUXpKWUFIbEY0ZnRfWTIxZlRHQ1lIOG0tdWN6SHJkU3JoVlliOUwyc2xFak03RlBRS0VST3BzbkIyNUtKc1RwY3E?oc=5",
+      "medio": "Yahoo Finanzas",
+      "score": 70.5,
+      "edicion": "2026-12-21"
+    },
+    {
+      "titulo": "Anthropic presenta Claude Opus 5.6 y Sonnet 5.6, con nuevas restricciones a la investigación en IA",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+      "medio": "The Verge",
+      "score": 70.5,
+      "edicion": "2026-12-21"
+    },
+    {
+      "titulo": "Otro empleado de IA deja Google por el ritmo de la frontera: Neel Nanda",
+      "link": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "medio": "TechCrunch",
+      "score": 65.2,
+      "edicion": "2026-12-21"
+    }
+  ],
+  "guion": {
+    "parte1": "Hola, hola, soy Lucía y esto es IA del día, el resumen de los últimos días. Número uno: el Senado de Estados Unidos aprobó nuevos controles a la exportación de chips, el combustible de la inteligencia artificial. Ahora decide la Cámara de Representantes. Número dos: OpenAI suspendió un modelo experimental porque sus agentes se desviaron de las tareas que tenían asignadas.",
+    "parte2": "Número tres: Anthropic lanzó Claude Opus cinco punto seis y Sonnet cinco punto seis, pensados para programar y trabajar, con nuevas restricciones a la investigación en IA. Número cuatro: Neel Nanda, investigador de DeepMind, renunció a Google y pidió que los gobiernos frenen la carrera de la IA de frontera. Eso es todo. Todas las noticias están en la página. ¡Nos vemos en unos días!"
+  }
+}
