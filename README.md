@@ -36,3 +36,15 @@ python generar.py
 ```
 
 Sin `ANTHROPIC_API_KEY` también funciona, pero publica los títulos originales sin traducir ni resumir.
+
+## Video de Lucía (cada 4 días)
+
+La misma tarea de las 9 corre `python video.py preparar`. Cada 4 días elige las 4 noticias de mayor
+score de los últimos 4 días (sin repetir historias) y Lucía, la presentadora generada con IA, las
+cuenta en un video vertical de ~1 minuto que aparece arriba en la portada.
+
+- Se hace con el conector de Higgsfield: 2 tomas de 30 s con Muse (60 créditos por video).
+- `herramientas/armar_video.py` corre en el sandbox de Higgsfield: corta lo que Muse improvisa
+  al final de cada toma, une las tomas y comprime el video (~8 MB).
+- Los videos quedan en `docs/videos/` y su registro (noticias y guion) en `datos/videos/`.
+- Pasos detallados y tope de gasto: sección "Video de Lucía" de `TAREA_DIARIA.md`.
