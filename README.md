@@ -4,6 +4,9 @@ Página web que todos los días a las **9:00 (hora de Argentina)** publica las *
 importantes de inteligencia artificial**, en español, cada una con un resumen, una descripción
 y el link a la nota original.
 
+**Sitio:** https://iadeldia.vercel.app (Vercel publica la carpeta `docs/` en cada push a `main`;
+GitHub Pages sigue como respaldo en https://cabrerarod.github.io/noticias-ia/).
+
 ## Cómo se elige el top 5
 
 1. Se leen los feeds RSS de [fuentes.py](fuentes.py) (últimas 30 horas).
