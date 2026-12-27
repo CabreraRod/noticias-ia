@@ -44,6 +44,10 @@ Vos sos el editor: el script junta las noticias y calcula el score; vos evaluás
    Publicar en `main` es lo que actualiza la página: no abras un pull request.
 8. **Carrusel para Instagram y Facebook.** Seguí la sección "Carrusel del día" de abajo. Si falla, la
    edición ya quedó publicada: informá qué falló y no reintentes más de una vez.
+9. **Newsletter por mail.** Corré `python newsletter.py publicar`.
+   - `SIN CLAVE` o `YA ENVIADA` no son errores: seguí.
+   - Si dice que la creó, subí el registro: `git add datos/newsletter && git commit -m "Newsletter AAAA-MM-DD" && git push origin HEAD:main`.
+   - Si Buttondown responde un error, informalo y no reintentes (así nadie recibe el mail dos veces).
 
 ## Video de Lucía
 
@@ -132,8 +136,8 @@ día**, como máximo 2 intentos.
 
 ## No hagas
 
-- No modifiques `generar.py`, `video.py`, `fuentes.py`, `herramientas/`, `tests/`, este archivo ni el workflow.
+- No modifiques `generar.py`, `video.py`, `newsletter.py`, `fuentes.py`, `herramientas/`, `tests/`, este archivo ni el workflow.
 - No subas la carpeta `trabajo/` (está en `.gitignore`).
 
 Al terminar, respondé con las 5 noticias publicadas (título y score) o con el error que impidió publicar.
-Si hoy tocaba video, agregá también si se publicó. Informá si el carrusel quedó listo, los créditos gastados y cuántos quedan.
+Si hoy tocaba video, agregá también si se publicó. Informá si el carrusel quedó listo, qué pasó con la newsletter, los créditos gastados y cuántos quedan.

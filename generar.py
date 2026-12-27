@@ -37,6 +37,7 @@ DATOS = RAIZ / "datos"
 SITIO = "https://iadeldia.vercel.app"
 INSTAGRAM = "https://www.instagram.com/ia.deldia/"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61597825924237"
+NEWSLETTER_USUARIO = ""  # usuario de Buttondown; vacío = la web no muestra el formulario de suscripción
 ZONA = ZoneInfo(os.environ.get("ZONA_HORARIA", "America/Argentina/Buenos_Aires"))
 VENTANA_HORAS = 30
 CANDIDATAS = 25
@@ -391,6 +392,20 @@ def hace(fecha_iso: str, ahora: datetime) -> str:
     return f"hace {horas:.0f} h" if horas < 36 else f"hace {horas / 24:.0f} días"
 
 
+def bloque_suscripcion() -> str:
+    if not NEWSLETTER_USUARIO:
+        return ""
+    return f"""
+  <form class="suscribir" action="https://buttondown.com/api/emails/embed-subscribe/{NEWSLETTER_USUARIO}" method="post" target="_blank">
+    <label for="mail"><strong>Recibilas por mail</strong> cada mañana, gratis.</label>
+    <div class="fila">
+      <input id="mail" type="email" name="email" placeholder="tu@mail.com" required autocomplete="email">
+      <input type="hidden" name="embed" value="1">
+      <button type="submit">Suscribirme</button>
+    </div>
+  </form>"""
+
+
 def bloque_video(video: dict | None, prefijo: str, dia: datetime | None = None) -> str:
     if not video:
         return ""
@@ -515,6 +530,13 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
   .trans {{ margin-top:10px; font-size:.85rem; color:var(--muted); }}
   .trans summary {{ cursor:pointer; color:var(--accent); font-family:var(--mono); font-size:.8rem; }}
   .trans p {{ margin:8px 0 0; }}
+  .suscribir {{ margin-top:22px; padding:16px 18px; border:1px solid var(--accent-dim); border-radius:12px; background:var(--card); }}
+  .suscribir label {{ display:block; margin-bottom:10px; color:var(--muted); }} .suscribir strong {{ color:var(--ink); }}
+  .suscribir .fila {{ display:flex; gap:8px; }}
+  .suscribir input[type=email] {{ flex:1; min-width:0; background:#000; color:var(--ink); border:1px solid var(--line); border-radius:8px;
+                                   padding:10px 12px; font:inherit; }}
+  .suscribir input[type=email]:focus {{ outline:2px solid var(--accent); border-color:transparent; }}
+  .suscribir button {{ background:var(--accent); color:#000; border:0; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; }}
   footer {{ margin-top:40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }}
   footer a {{ color:var(--accent); }}
   @media (prefers-reduced-motion:reduce) {{ * {{ transition:none !important; }} }}
@@ -541,6 +563,7 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
       <a href="{SITIO}/feed.xml">RSS</a>
     </nav>
   </header>
+  {bloque_suscripcion()}
   <main>
   {bloque_video(video, prefijo, dia)}
   {''.join(tarjetas)}

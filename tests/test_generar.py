@@ -140,3 +140,57 @@ class TestPublicacion(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNewsletter(unittest.TestCase):
+    def setUp(self):
+        import newsletter
+        self.nl = newsletter
+        self.tmp = tempfile.TemporaryDirectory()
+        self.orig = (newsletter.DATOS, newsletter.REGISTRO)
+        newsletter.DATOS = Path(self.tmp.name)
+        newsletter.REGISTRO = newsletter.DATOS / "newsletter"
+        notas = [{"score": 90 - i, "titulo": f"Noticia <{i}>", "resumen": "R", "descripcion": "D",
+                  "medio": "Reuters", "link": f"https://r.com/{i}?a=1&b=2"} for i in range(5)]
+        (newsletter.DATOS / "2026-12-27.json").write_text(json.dumps(notas), encoding="utf-8")
+
+    def tearDown(self):
+        self.nl.DATOS, self.nl.REGISTRO = self.orig
+        self.tmp.cleanup()
+
+    def test_armar_mail(self):
+        asunto, cuerpo = self.nl.armar("2026-12-27")
+        self.assertTrue(asunto.startswith("IA del día: Noticia"))
+        self.assertTrue(cuerpo.startswith("<!-- buttondown-editor-mode: plaintext -->"))
+        self.assertEqual(cuerpo.count("Leer en Reuters"), 5)
+        self.assertIn("Noticia &lt;0&gt;", cuerpo)
+        self.assertIn("https://r.com/0?a=1&amp;b=2", cuerpo)
+
+    def test_sin_clave_no_envia_ni_registra(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"BUTTONDOWN_API_KEY": ""}), mock.patch("urllib.request.urlopen") as red:
+            self.nl.publicar("2026-12-27")
+        red.assert_not_called()
+        self.assertFalse((self.nl.REGISTRO / "2026-12-27.json").exists())
+
+    def test_no_envia_dos_veces(self):
+        import os
+        from unittest import mock
+        self.nl.REGISTRO.mkdir(parents=True)
+        (self.nl.REGISTRO / "2026-12-27.json").write_text("{}", encoding="utf-8")
+        with mock.patch.dict(os.environ, {"BUTTONDOWN_API_KEY": "x"}), mock.patch("urllib.request.urlopen") as red:
+            self.nl.publicar("2026-12-27")
+        red.assert_not_called()
+
+    def test_envia_borrador_por_defecto(self):
+        import os
+        from unittest import mock
+        respuesta = mock.MagicMock()
+        respuesta.__enter__.return_value.read.return_value = b'{"id": "abc", "status": "draft"}'
+        with mock.patch.dict(os.environ, {"BUTTONDOWN_API_KEY": "x", "BUTTONDOWN_ESTADO": ""}), \
+                mock.patch("urllib.request.urlopen", return_value=respuesta) as red:
+            self.nl.publicar("2026-12-27")
+        enviado = json.loads(red.call_args[0][0].data)
+        self.assertEqual(enviado["status"], "draft")
+        self.assertEqual(json.loads((self.nl.REGISTRO / "2026-12-27.json").read_text())["id"], "abc")

@@ -22,6 +22,7 @@ Una **tarea programada de Claude** en la nube (9:00 Argentina, sin API key) sigu
 4. Los lunes, `video.py` arma el video semanal de Lucía (Higgsfield: Muse + sandbox).
 5. Todos los días, `herramientas/` arma el carrusel de 7 imágenes en `docs/carrusel/AAAA-MM-DD/`.
    Por ahora se publica a mano desde Meta Business Suite.
+6. `python newsletter.py publicar` manda las 5 noticias por mail con Buttondown (ver "Newsletter").
 
 ## Reglas editoriales
 
@@ -39,6 +40,7 @@ Una **tarea programada de Claude** en la nube (9:00 Argentina, sin API key) sigu
 | Ruta | Qué es |
 |---|---|
 | `generar.py` | Feeds → historias → score → HTML, RSS y sitemap. Modos `juntar`, `publicar` y `auto` (con API key) |
+| `newsletter.py` | Mail diario: arma el HTML y lo crea en Buttondown; registra cada envío en `datos/newsletter/` |
 | `video.py` | Video semanal: qué noticias, validación del guion, prompts de Muse, registro |
 | `fuentes.py` | Feeds RSS y pesos de reputación de los medios |
 | `herramientas/` | Scripts que corren en el sandbox de Higgsfield: `armar_video.py`, `carrusel.py`, `render.js`, `armar_carrusel.sh` |
@@ -55,14 +57,29 @@ python -m unittest discover -s tests
 python generar.py            # todo en un paso: con ANTHROPIC_API_KEY usa Claude; sin clave, solo fuentes en español
 ```
 
+## Newsletter
+
+Buttondown es gratis hasta 100 suscriptores e incluye la API. Para activarla:
+
+1. Crear la cuenta en buttondown.com y copiar el usuario y la clave de la API (Settings → API).
+2. Poner el usuario en `NEWSLETTER_USUARIO` (`generar.py`): la web muestra el formulario de suscripción.
+3. En el entorno de la tarea (claude.ai/code → Default): variable `BUTTONDOWN_API_KEY` y dominio permitido
+   `api.buttondown.com`.
+4. Al principio cada mail queda como **borrador** en Buttondown. Cuando el formato esté bien, agregar
+   `BUTTONDOWN_ESTADO=about_to_send` para que se envíe solo.
+
+Vista previa sin enviar nada: `python newsletter.py vista` (escribe `trabajo/newsletter.html`).
+
 ## Costos y límites
 
 - Tarea diaria: incluida en la suscripción de Claude. Hosting: Vercel Hobby y GitHub Pages, gratis.
 - Higgsfield: video semanal ~60 créditos (tope 120 por día de video), carrusel 1 crédito por día.
+- Buttondown: gratis hasta 100 suscriptores.
 - El plan Hobby de Vercel es para uso no comercial: si el sitio se monetiza, conviene Cloudflare Pages o Vercel Pro.
 
 ## Pendiente
 
 - Publicación automática en Instagram y Facebook con la API de Meta: falta la app de desarrollador y un token
   de usuario del sistema guardado como `META_TOKEN` en el entorno de la tarea.
-- Newsletter por mail: el RSS ya permite conectarla a un servicio (Buttondown, Substack, MailerLite).
+- Activar la newsletter: crear la cuenta de Buttondown y cargar la clave (sección "Newsletter").
+- Con más de 100 suscriptores, Buttondown cobra; Brevo es la alternativa gratis (300 mails por día).
