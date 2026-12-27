@@ -320,9 +320,9 @@ def bloque_video(video: dict | None, prefijo: str) -> str:
     <video src="{e(src)}" controls playsinline preload="metadata"></video>
     <div class="video-txt">
       <p class="tag">&gt; Resumen en video · {e(fecha_larga(datetime.fromisoformat(video["fecha"])))}</p>
-      <h2>Lucía te cuenta lo más importante de los últimos 4 días</h2>
+      <h2>Lucía te cuenta lo más importante de la semana pasada</h2>
       <ol>{temas}</ol>
-      <p class="nota-video">Un video nuevo cada 4 días con las noticias de mayor score. Presentadora y voz generadas con IA.</p>
+      <p class="nota-video">Un video nuevo cada lunes con las 5 noticias de mayor score de la semana. Presentadora y voz generadas con IA.</p>
     </div>
   </section>"""
 
@@ -442,7 +442,7 @@ def publicar(noticias: list[dict], ahora: datetime) -> None:
     (DOCS / "archivo").mkdir(parents=True, exist_ok=True)
     (DATOS / f"{clave}.json").write_text(json.dumps(noticias, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    from video import ultimo_registro  # el video de Lucía más reciente (cada 4 días)
+    from video import ultimo_registro  # el video de Lucía más reciente (semanal)
     video = ultimo_registro()
 
     archivo = sorted((p.stem for p in DATOS.glob("????-??-??.json")), reverse=True)

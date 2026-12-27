@@ -24,11 +24,11 @@ Vos sos el editor: el script junta las noticias y calcula el score; vos evaluás
      cifras, nombres ni detalles que no estén en el texto. Si el extracto está vacío, la descripción
      se limita a lo que dice el título, sin especular.
 5. Publicá: `python generar.py publicar`. Si falla por el formato del JSON, corregilo y repetí.
-6. **Video de Lucía (cada 4 días).** Corré `python video.py preparar`.
+6. **Video de Lucía (los lunes).** Corré `python video.py preparar`.
    - Si dice `NO TOCA VIDEO`, seguí con el paso 7.
    - Si dice `TOCA VIDEO`, seguí la sección "Video de Lucía" de abajo y después volvé al paso 7.
      Si el video falla en cualquier punto, **no lo registres**: publicá igual las noticias (paso 7) e informá
-     qué falló. Al no quedar registrado, la tarea de mañana lo vuelve a intentar.
+     qué falló. Al no quedar registrado, no se reintenta hasta el lunes siguiente (para no gastar créditos todos los días).
 7. Revisá con `git status` que solo cambiaron archivos en `docs/` y `datos/`. Luego:
    ```
    git add docs datos
@@ -42,20 +42,20 @@ Vos sos el editor: el script junta las noticias y calcula el score; vos evaluás
 
 ## Video de Lucía
 
-Lucía es la presentadora (generada con IA) del sitio. Cada 4 días cuenta en un video vertical de ~1 minuto
-las 4 noticias de mayor score de los últimos 4 días. Se hace con el conector **higgsfield**: 2 tomas de
+Lucía es la presentadora (generada con IA) del sitio. Los lunes cuenta en un video vertical de ~1 minuto
+las 5 noticias de mayor score de la semana pasada (lunes a domingo). Se hace con el conector **higgsfield**: 2 tomas de
 30 s con el modelo Muse (1 crédito por segundo, **60 créditos por video**) que después se unen.
 
 **Tope de gasto:** como máximo 4 generaciones de video por día (120 créditos). Nunca uses otro modelo,
 otra duración ni lipsync, y en esta sección no generes imágenes ni audios.
 
-1. Leé `trabajo/video.json` (las 4 noticias, ya ordenadas por score).
+1. Leé `trabajo/video.json` (las 5 noticias, ya ordenadas por score).
 2. Escribí `trabajo/guion.json` en español neutro, con lo que Lucía va a decir:
    ```json
-   {"parte1": "Hola, hola, soy Lucía y esto es IA del día, el resumen de los últimos días. Número uno: ... Número dos: ...",
-    "parte2": "Número tres: ... Número cuatro: ... Eso es todo. Todas las noticias están en la página. ¡Nos vemos en unos días!"}
+   {"parte1": "Hola, hola, soy Lucía y esto es IA del día, el resumen de la semana. Número uno: ... Número dos: ... Número tres: ...",
+    "parte2": "Número cuatro: ... Número cinco: ... Eso es todo. Todas las noticias están en la página. ¡Nos vemos el lunes que viene!"}
    ```
-   - Cada parte dura 30 s: **entre 50 y 68 palabras** (la mejor medida es ~60). Unas 25 palabras por noticia:
+   - Cada parte dura 30 s: **entre 50 y 68 palabras** (la mejor medida es ~60). Unas 20 palabras por noticia (3 en la parte 1, 2 en la parte 2):
      qué pasó y por qué importa, en frases cortas y fáciles de decir.
    - Fiel al título y resumen de cada noticia: no inventes datos.
    - Números con letras ("cinco punto seis", "dos mil millones") y sin comillas dobles.

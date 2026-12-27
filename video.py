@@ -1,7 +1,7 @@
-"""Video de Lucía cada 4 días: las 4 noticias de mayor score de los últimos 4 días.
+"""Video de Lucía una vez por semana (los lunes): las 5 noticias de mayor score de la semana pasada (lunes a domingo).
 
 Uso (lo corre la tarea diaria, después de publicar la edición del día):
-  python video.py preparar     ¿toca video hoy? Si toca, elige las 4 noticias -> trabajo/video.json
+  python video.py preparar     ¿toca video hoy? Si toca, elige las 5 noticias -> trabajo/video.json
   python video.py prompts      valida trabajo/guion.json y arma los 2 prompts de Muse -> trabajo/prompts.json
   python video.py registrar URL_O_RUTA
                                guarda datos/videos/AAAA-MM-DD.json; luego `python generar.py publicar`
@@ -20,8 +20,8 @@ from pathlib import Path
 
 from generar import DATOS, TRABAJO, ZONA, tokens_de
 
-CADA_DIAS = 4
-CANTIDAD = 4
+LUNES = 0  # date.weekday()
+CANTIDAD = 5
 VIDEOS = DATOS / "videos"
 VIDEO_JSON = TRABAJO / "video.json"
 GUION_JSON = TRABAJO / "guion.json"
@@ -59,8 +59,9 @@ def similares(a: dict, b: dict) -> bool:
 
 
 def mejores(dia: date) -> list[dict]:
+    """Las CANTIDAD noticias de mayor score de la semana pasada (los 7 días anteriores a `dia`)."""
     notas = []
-    for i in range(CADA_DIAS):
+    for i in range(1, 8):
         d = dia - timedelta(days=i)
         p = DATOS / f"{d.isoformat()}.json"
         if p.exists():
@@ -77,18 +78,21 @@ def mejores(dia: date) -> list[dict]:
 
 def preparar() -> None:
     dia, ultimo = hoy(), ultimo_video()
-    if ultimo and (dia - ultimo).days < CADA_DIAS:
-        proximo = ultimo + timedelta(days=CADA_DIAS)
-        print(f"NO TOCA VIDEO: el último es del {ultimo}, el próximo toca el {proximo}.")
+    if dia.weekday() != LUNES:
+        proximo = dia + timedelta(days=(LUNES - dia.weekday()) % 7)
+        print(f"NO TOCA VIDEO: el video es los lunes, el próximo toca el {proximo}.")
+        return
+    if ultimo == dia:
+        print(f"NO TOCA VIDEO: el video de hoy ({dia}) ya está registrado.")
         return
     notas = mejores(dia)
     if len(notas) < CANTIDAD:
-        print(f"NO TOCA VIDEO: hay solo {len(notas)} noticias en los últimos {CADA_DIAS} días.")
+        print(f"NO TOCA VIDEO: hay solo {len(notas)} noticias en la semana pasada.")
         return
     TRABAJO.mkdir(exist_ok=True)
     VIDEO_JSON.write_text(json.dumps({"fecha": dia.isoformat(), "noticias": notas},
                                      ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"TOCA VIDEO ({dia}). Las {CANTIDAD} noticias de mayor score de los últimos {CADA_DIAS} días:")
+    print(f"TOCA VIDEO ({dia}). Las {CANTIDAD} noticias de mayor score de la semana pasada:")
     for i, n in enumerate(notas, 1):
         print(f"  {i}. [{n['score']:.0f}] ({n['edicion']}) {n['titulo']}\n     {n['resumen']}")
     print(f"\nEscribí {GUION_JSON.relative_to(DATOS.parent)} y corré: python video.py prompts")
