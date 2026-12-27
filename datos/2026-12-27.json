@@ -1,0 +1,101 @@
+[
+  {
+    "score": 71.3,
+    "componentes": {
+      "cobertura": 50,
+      "fuente": 100,
+      "recencia": 88,
+      "importancia": 70
+    },
+    "titulo": "Un hackeo con IA golpea a más de 50 empresas de pagos en China, según Caixin",
+    "resumen": "Caixin informa que un ataque con inteligencia artificial afectó a más de 50 firmas de pagos chinas.",
+    "descripcion": "Según Caixin, citado por Reuters, un hackeo potenciado por inteligencia artificial alcanzó a más de 50 empresas de pagos en China.",
+    "medio": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMHpHQzA2YW5HblB1Ui10N3o1OWZXMlNpc3FzMjVMcFg3eTJ2ajBQWXh0bkx6cS1uVGk0S00wdHVydF9iaDhqODdZend3QW1SUmYxcGlPNy00TWRBRFdjX1dPRkg5WnNvQlYwRlE5cXVoandzdjB3Y1NaaUtFM3laYXdOYnRpeFl4R0FLU1VHc1BObDhrR3VkdVhLSHM1QjlFeVNsWDhUZHN2WjYyeWNpaDZ4bkk1RWt2Smc?oc=5",
+    "otros_medios": [
+      "ForkLog"
+    ],
+    "fecha": "2026-12-27T05:35:44+00:00",
+    "titulo_original": "AI-powered hack hits over 50 Chinese payment firms, Caixin reports"
+  },
+  {
+    "score": 70.2,
+    "componentes": {
+      "cobertura": 73,
+      "fuente": 50,
+      "recencia": 94,
+      "importancia": 70
+    },
+    "titulo": "El papa León alerta sobre la inteligencia artificial en su mensaje de Navidad",
+    "resumen": "El papa León hizo sonar la alarma sobre la IA durante su mensaje navideño.",
+    "descripcion": "El papa León advirtió sobre la inteligencia artificial en su mensaje de Navidad, según informaron varios medios internacionales.",
+    "medio": "13newsnow.com",
+    "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPUmJmZnpnTkg3b0ZxYWdXV2pOcnF4bUdvRGFyTFRQdWZLdDdsWEFaYk9WWl9Nd3BHaTNVQ1hCWDg5SnlrWEQtVGVCZ1hVOXc2ZDNldGZXYTNwRzVGVjlTZ2JLRnlCbS1ldGd6VjVUMzRIWHE1X3p5LTMzMzFMR19FWk5TSnhzWk1VSnAyR3U3Rk9KUG9GTGN3dkp5VnlDWTBCd2FPWU00cEtCQ0xLeDRHSkxDU1Z5aHNabHhCbnpZMlBDaVdXWGF5T29wd0czc1ZBY1ZBRGlXU1hBNVc3eS0xMXVheXNaV1p4cWtOYTdTV1NlWDg0UGRB?oc=5",
+    "otros_medios": [
+      "Mashable",
+      "Yahoo",
+      "Mumbai Mirror"
+    ],
+    "fecha": "2026-12-26T23:32:00+00:00",
+    "titulo_original": "Pope Leo sounds alarm on artificial intelligence during Christmas message"
+  },
+  {
+    "score": 63.1,
+    "componentes": {
+      "cobertura": 73,
+      "fuente": 50,
+      "recencia": 73,
+      "importancia": 60
+    },
+    "titulo": "Sam Altman afirma que la IA ya supera a los humanos y pide regularla",
+    "resumen": "El CEO de OpenAI aseguró que la IA ya supera a los humanos y pidió regular su desarrollo.",
+    "descripcion": "Sam Altman, CEO de OpenAI, aseguró que la inteligencia artificial ya supera a los humanos y pidió regular su desarrollo.",
+    "medio": "Diario El Norte - San Nicolás",
+    "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNeEpSWmRQRHRKUFBaNzdzWFFfNWNKdTlNRm94V2k3dlNzMEw5YURPOXZLVFZZX3BLTWdUSmJzTEdQRWFDUy1wZ3RsbXVEU2syYWpYdE9SVy1FOW1XUHozQkU0YTFzeTR5Vk5fTS0zaERSMWQ1d1cwWDcxdFhMbVBLZnBJeDk2Q3gySWI0aFBSbU1ZRU1Cem1rMVJtbkhwYUsxb1pZMlJBM1RwdnNLU1hPN3piNWFKZ2JZemtIR3JKSzZaZ211MUkxVUtSUUtzZmlaNFBUci02NGx2ZWVpMGdiZg?oc=5",
+    "otros_medios": [
+      "TN",
+      "Info Arenales",
+      "El Mostrador"
+    ],
+    "fecha": "2026-12-26T22:20:09+00:00",
+    "titulo_original": "Sam Altman, CEO de OpenAI, aseguró que la inteligencia artificial ya supera a los humanos y pidió regular su desarrollo"
+  },
+  {
+    "score": 59.8,
+    "componentes": {
+      "cobertura": 50,
+      "fuente": 50,
+      "recencia": 98,
+      "importancia": 60
+    },
+    "titulo": "SK Hynix inicia la producción en masa de HBM4E de 8 capas",
+    "resumen": "SK Hynix comenzó a producir en masa la primera memoria HBM4E de 8 capas de la industria.",
+    "descripcion": "SK Hynix inició la producción en masa de la primera HBM4E de 8 capas del sector, con el objetivo de defender su liderazgo en IA.",
+    "medio": "KED Global",
+    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAyOWVBZUVhamxyT3dITFViV05tWUstMm05cUNfaDhLZ1liNE8tVUdCZ2RpQmFtQmk5MjAydV81Z0ZYVTU1dWxLeFlvWUVMSl9FNnRhV0ttTmp3a2VQQnNZLVZfOE5MblRqZ2RGQjMzaXRkeW1oME93?oc=5",
+    "otros_medios": [
+      "The Korea Herald"
+    ],
+    "fecha": "2026-12-27T11:29:55+00:00",
+    "titulo_original": "SK Hynix starts mass production of industry-first 8-layer HBM4E to defend AI lead"
+  },
+  {
+    "score": 59.4,
+    "componentes": {
+      "cobertura": 50,
+      "fuente": 50,
+      "recencia": 94,
+      "importancia": 60
+    },
+    "titulo": "Israel usará IA para revisar todas las declaraciones de impuestos",
+    "resumen": "Los inspectores fiscales de Israel incorporan IA y cada declaración será analizada.",
+    "descripcion": "Según Ynetnews y CTech, la autoridad tributaria de Israel mejora sus herramientas con IA y todas las declaraciones de impuestos serán revisadas.",
+    "medio": "CTech",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9BT3VnWU85NXVLcEtWTGtpOWJLeDllVkZKZy1FOU5YNkZWTEprRzlhMERuVTZCMnhseW1wclgxNnpkZWFvcWIwbHVSRXdzWUQ4b0NsOXpUazFDamZqaC1vdVlLalpJSjg?oc=5",
+    "otros_medios": [
+      "Ynetnews"
+    ],
+    "fecha": "2026-12-27T10:17:00+00:00",
+    "titulo_original": "Israel's tax inspectors are getting an AI upgrade. Every tax return will be screened"
+  }
+]
