@@ -13,13 +13,18 @@ Vos sos el editor: el script junta las noticias y calcula el score; vos evaluás
 4. Escribí `trabajo/evaluaciones.json` con este formato, **una evaluación por cada id** de candidata:
    ```json
    {"evaluaciones": [
-     {"id": 0, "importancia": 8, "es_ia": true, "duplicado_de": null,
+     {"id": 0, "importancia": 8, "es_ia": true, "duplicado_de": null, "repetida": false,
       "titulo": "...", "resumen": "...", "descripcion": "..."}
    ]}
    ```
    - `importancia` 0-10 según los criterios de `instrucciones.txt`. Sé exigente: un 9-10 es raro.
    - Si dos candidatas cuentan la misma historia (aunque estén en idiomas distintos), marcá la de
      menor calidad con `duplicado_de` = id de la otra.
+   - `candidatas.txt` empieza con lo que ya se publicó los 3 días anteriores, y marca con ⚠ las candidatas
+     parecidas. Poné `repetida: true` si la historia ya salió y no trae un desarrollo nuevo importante
+     (otra nota sobre el mismo discurso o anuncio es repetida). Si hay un desarrollo nuevo, `repetida: false`
+     y el título cuenta ese desarrollo.
+   - La `descripcion` no repite el resumen con otras palabras: suma contexto y por qué importa.
    - `titulo`, `resumen` y `descripcion` en español neutro, fieles al título y extracto. No inventes
      cifras, nombres ni detalles que no estén en el texto. Si el extracto está vacío, la descripción
      se limita a lo que dice el título, sin especular.
@@ -127,7 +132,7 @@ día**, como máximo 2 intentos.
 
 ## No hagas
 
-- No modifiques `generar.py`, `video.py`, `fuentes.py`, `herramientas/`, este archivo ni el workflow.
+- No modifiques `generar.py`, `video.py`, `fuentes.py`, `herramientas/`, `tests/`, este archivo ni el workflow.
 - No subas la carpeta `trabajo/` (está en `.gitignore`).
 
 Al terminar, respondé con las 5 noticias publicadas (título y score) o con el error que impidió publicar.

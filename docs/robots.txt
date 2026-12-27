@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iadeldia.vercel.app/sitemap.xml

@@ -34,10 +34,17 @@ from fuentes import FUENTES, PESO_MEDIOS
 RAIZ = Path(__file__).parent
 DOCS = RAIZ / "docs"
 DATOS = RAIZ / "datos"
+SITIO = "https://iadeldia.vercel.app"
+INSTAGRAM = "https://www.instagram.com/ia.deldia/"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597825924237"
 ZONA = ZoneInfo(os.environ.get("ZONA_HORARIA", "America/Argentina/Buenos_Aires"))
 VENTANA_HORAS = 30
 CANDIDATAS = 25
 TOP = 5
+MEMORIA_DIAS = 3          # días hacia atrás para no repetir historias ya publicadas
+SIM_YA_PUBLICADA = 0.4    # parecido de títulos a partir del cual se avisa al editor
+COBERTURA_PLENA = 5.0     # suma de pesos de medios distintos que da cobertura 100
+PESO_DESCONOCIDO = 0.5    # peso de un medio que no está en PESO_MEDIOS
 MODELO = "claude-opus-5-5"
 
 PESOS = {"importancia": 0.50, "cobertura": 0.25, "fuente": 0.15, "recencia": 0.10}
@@ -159,8 +166,12 @@ def agrupar(articulos: list[Articulo]) -> list[Historia]:
 # --------------------------------------------------------------------------- score
 
 def componentes(h: Historia, ahora: datetime) -> dict[str, float]:
-    n_medios = len(h.medios)
-    cobertura = min(1.0, math.log1p(n_medios) / math.log1p(8))  # 8+ medios = 1.0
+    # Cobertura ponderada: cada medio distinto suma su peso de reputación, así diez repetidoras locales
+    # no valen más que Reuters + Bloomberg + The Verge.
+    pesos: dict[str, float] = {}
+    for a in h.articulos:
+        pesos[a.medio] = max(pesos.get(a.medio, 0.0), a.peso_medio)
+    cobertura = min(1.0, math.log1p(sum(pesos.values())) / math.log1p(COBERTURA_PLENA))
     fuente = max(a.peso_medio for a in h.articulos)
     horas = (ahora - max(a.fecha for a in h.articulos)).total_seconds() / 3600
     recencia = max(0.0, 1 - horas / VENTANA_HORAS)
@@ -178,9 +189,11 @@ class Evaluacion(BaseModel):
     importancia: int = Field(description="0 a 10: impacto real de la noticia en el mundo de la IA")
     es_ia: bool = Field(description="true si la noticia trata realmente sobre inteligencia artificial")
     duplicado_de: int | None = Field(description="id de otra candidata que cuenta la misma historia, o null")
+    repetida: bool = Field(default=False, description=(
+        "true si la historia ya se publicó en ediciones anteriores y no hay un desarrollo nuevo importante"))
     titulo: str = Field(description="Título en español, claro y sin clickbait (máx. 90 caracteres)")
     resumen: str = Field(description="Una oración en español con lo esencial (máx. 160 caracteres)")
-    descripcion: str = Field(description="2 a 4 oraciones en español: qué pasó, quiénes, por qué importa")
+    descripcion: str = Field(description="1 a 3 oraciones en español con contexto y por qué importa; no repite el resumen")
 
 
 class Evaluaciones(BaseModel):
@@ -196,21 +209,74 @@ importante, adquisición o inversión enorme, avance científico); 6-8 = relevan
 la IA; 3-5 = de nicho; 0-2 = poco relevante, promocional, opinión o tutorial.
 - es_ia: false si la noticia no trata realmente de IA.
 - duplicado_de: si dos candidatas cuentan la misma historia, marcá la de menor calidad con el id de la otra.
+- repetida: true si la historia ya salió en las ediciones anteriores (te paso la lista) y no trae un \
+desarrollo nuevo importante (una votación, un lanzamiento, una cifra nueva). Otra nota sobre el mismo \
+discurso, anuncio o declaración es repetida. Si hay un desarrollo nuevo, repetida = false y el título \
+tiene que contar ese desarrollo, no la historia de fondo.
 - titulo, resumen y descripcion en español neutro, fieles al extracto: no inventes datos que no estén ahí.
+- El resumen dice qué pasó en una oración. La descripcion NO repite el resumen con otras palabras: suma \
+contexto (quiénes, qué cambia, por qué importa). Si el extracto no da para más, que sea una sola oración breve.
 """
+
+
+def recientes(ahora: datetime, dias: int = MEMORIA_DIAS) -> list[dict]:
+    """Noticias publicadas en las ediciones de los `dias` anteriores (no incluye la de hoy)."""
+    hoy = ahora.astimezone(ZONA).date()
+    notas = []
+    for i in range(1, dias + 1):
+        clave = (hoy - timedelta(days=i)).isoformat()
+        ruta = DATOS / f"{clave}.json"
+        if ruta.exists():
+            for n in json.loads(ruta.read_text(encoding="utf-8")):
+                notas.append({"fecha": clave, "titulo": n["titulo"], "titulo_original": n.get("titulo_original", ""),
+                              "link": n["link"]})
+    return notas
+
+
+GENERICOS = {"artificial", "intelligence", "inteligencia", "says", "dice", "new", "nuevo", "nueva"}
+
+
+def parecido(a: str, b: str) -> float:
+    """Palabras distintivas en común / palabras del título más corto (tolera paráfrasis)."""
+    ta, tb = tokens_de(a) - GENERICOS, tokens_de(b) - GENERICOS
+    comunes = ta & tb
+    if len(comunes) < 2 or not ta or not tb:
+        return 0.0
+    return len(comunes) / min(len(ta), len(tb))
+
+
+def parecida_publicada(cand: dict, publicadas: list[dict]) -> dict | None:
+    """La noticia ya publicada más parecida a la candidata, si supera SIM_YA_PUBLICADA."""
+    mejor, sim_mejor = None, 0.0
+    for n in publicadas:
+        if n["link"] == cand["link"]:
+            return {**n, "similitud": 1.0}
+        for titulo in (n["titulo_original"], n["titulo"]):
+            sim = min(0.99, parecido(cand["titulo_original"], titulo))
+            if sim > sim_mejor:
+                mejor, sim_mejor = n, sim
+    return {**mejor, "similitud": round(sim_mejor, 2)} if mejor and sim_mejor >= SIM_YA_PUBLICADA else None
 
 
 def hay_claude() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
 
 
-def texto_candidatas(cands: list[dict]) -> str:
-    """Lista de candidatas tal como se le pasa a Claude."""
-    return "\n\n".join(
-        f"[{c['id']}] {c['titulo_original']}\n    Medios ({len(c['medios'])}): {', '.join(c['medios'][:8])}\n"
-        f"    Extracto: {c['extracto'] or '(sin extracto)'}"
-        for c in cands
-    )
+def texto_candidatas(cands: list[dict], publicadas: list[dict] | None = None) -> str:
+    """Lista de candidatas tal como se le pasa a Claude, precedida por lo ya publicado."""
+    partes = []
+    if publicadas:
+        partes.append("YA PUBLICADAS en ediciones anteriores (no las repitas sin un desarrollo nuevo):\n"
+                      + "\n".join(f"  - {n['fecha']}: {n['titulo']}" for n in publicadas))
+        partes.append("CANDIDATAS DE HOY:")
+    for c in cands:
+        aviso = ""
+        if c.get("parecida_a"):
+            p = c["parecida_a"]
+            aviso = f"\n    ⚠ Se parece a lo publicado el {p['fecha']}: «{p['titulo']}»"
+        partes.append(f"[{c['id']}] {c['titulo_original']}\n    Medios ({len(c['medios'])}): {', '.join(c['medios'][:8])}\n"
+                      f"    Extracto: {c['extracto'] or '(sin extracto)'}{aviso}")
+    return "\n\n".join(partes)
 
 
 def evaluar_con_claude(cands: list[dict]) -> dict[int, Evaluacion] | None:
@@ -226,7 +292,7 @@ def evaluar_con_claude(cands: list[dict]) -> dict[int, Evaluacion] | None:
             max_tokens=16000,
             output_config={"effort": "medium"},
             system=INSTRUCCIONES,
-            messages=[{"role": "user", "content": texto_candidatas(cands)}],
+            messages=[{"role": "user", "content": texto_candidatas(cands, recientes(datetime.now(timezone.utc)))}],
             output_format=Evaluaciones,
         )
     except anthropic.APIError as e:
@@ -254,6 +320,7 @@ def seleccionar(ahora: datetime, solo_espanol: bool) -> list[dict]:
     def preliminar(h: Historia) -> float:  # importancia neutra hasta que opine Claude
         return score_final({**componentes(h, ahora), "importancia": 0.5})
 
+    publicadas = recientes(ahora)
     cands = []
     for i, h in enumerate(sorted(historias, key=preliminar, reverse=True)[:CANDIDATAS]):
         p = h.principal
@@ -267,6 +334,7 @@ def seleccionar(ahora: datetime, solo_espanol: bool) -> list[dict]:
             "medios": h.medios,
             "fecha": p.fecha.isoformat(),
         })
+        cands[-1]["parecida_a"] = parecida_publicada(cands[-1], publicadas)
     return cands
 
 
@@ -276,8 +344,12 @@ def armar(cands: list[dict], evals: dict[int, Evaluacion] | None) -> list[dict]:
     for cand in cands:
         c = dict(cand["componentes"])
         ev = evals.get(cand["id"]) if evals else None
+        parecida = cand.get("parecida_a") or {}
+        # Red de seguridad: el mismo link ya publicado nunca vuelve; sin editor, tampoco lo muy parecido.
+        if parecida.get("similitud", 0) >= 1.0 or (evals is None and parecida.get("similitud", 0) >= 0.5):
+            continue
         if evals is not None:
-            if ev is None or not ev.es_ia or ev.duplicado_de is not None:
+            if ev is None or not ev.es_ia or ev.duplicado_de is not None or ev.repetida:
                 continue
             c["importancia"] = max(0, min(10, ev.importancia)) / 10
         else:
@@ -308,28 +380,49 @@ def fecha_larga(d: datetime) -> str:
     return f"{DIAS[d.weekday()].capitalize()} {d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
-def bloque_video(video: dict | None, prefijo: str) -> str:
+def hace(fecha_iso: str, ahora: datetime) -> str:
+    """'hace 5 h' / 'hace 2 días' para la fecha de una nota."""
+    try:
+        horas = (ahora - datetime.fromisoformat(fecha_iso)).total_seconds() / 3600
+    except ValueError:
+        return ""
+    if horas < 1:
+        return "hace menos de 1 h"
+    return f"hace {horas:.0f} h" if horas < 36 else f"hace {horas / 24:.0f} días"
+
+
+def bloque_video(video: dict | None, prefijo: str, dia: datetime | None = None) -> str:
     if not video:
         return ""
+    if dia and (dia.date() - datetime.fromisoformat(video["fecha"]).date()).days > 8:
+        return ""  # un video viejo no se muestra como novedad
     e = html.escape
+    guion = video.get("guion") or {}
+    transcripcion = " ".join(guion.get(p, "") for p in ("parte1", "parte2")).strip()
+    texto = (f'<details class="trans"><summary>Leer lo que dice Lucía</summary><p>{e(transcripcion)}</p></details>'
+             if transcripcion else "")
     src = video["video"] if video["video"].startswith("https://") else prefijo + video["video"]
     temas = "".join(f'<li><a href="{e(n["link"])}" target="_blank" rel="noopener">{e(n["titulo"])}</a></li>'
                     for n in video["noticias"])
     return f"""
   <section class="video">
-    <video src="{e(src)}" controls playsinline preload="metadata"></video>
+    <video src="{e(src)}#t=0.5" controls playsinline preload="metadata" aria-label="Video de Lucía con las noticias de la semana"></video>
     <div class="video-txt">
       <p class="tag">&gt; Resumen en video · {e(fecha_larga(datetime.fromisoformat(video["fecha"])))}</p>
       <h2>Lucía te cuenta lo más importante de la semana pasada</h2>
       <ol>{temas}</ol>
       <p class="nota-video">Un video nuevo cada lunes con las 5 noticias de mayor score de la semana. Presentadora y voz generadas con IA.</p>
+      {texto}
     </div>
   </section>"""
 
 
 def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str,
-           video: dict | None = None) -> str:
+           video: dict | None = None, url: str = SITIO + "/") -> str:
     e = html.escape
+    titulos = " · ".join(n["titulo"] for n in noticias[:3])
+    descripcion = (f"Las 5 noticias de IA más importantes del {fecha_larga(dia).lower()}: {titulos}"
+                   if noticias else "Las 5 noticias más importantes de inteligencia artificial del día, en español.")
     tarjetas = []
     for n, nota in enumerate(noticias, 1):
         c = nota["componentes"]
@@ -339,7 +432,7 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
     <article class="nota">
       <div class="rango">{n}</div>
       <div class="cuerpo">
-        <div class="meta"><span class="medio">{e(nota["medio"])}</span>
+        <div class="meta"><span><span class="medio">{e(nota["medio"])}</span> <span class="cuando">{hace(nota.get("fecha", ""), dia)}</span></span>
           <span class="score" title="Importancia {c['importancia']} · Cobertura {c['cobertura']} · Fuente {c['fuente']} · Recencia {c['recencia']}">Score {nota["score"]:.0f}</span></div>
         <h2><a href="{e(nota["link"])}" target="_blank" rel="noopener">{e(nota["titulo"])}</a></h2>
         <p class="resumen">{e(nota["resumen"])}</p>
@@ -363,7 +456,21 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA del día · {fecha_larga(dia)}</title>
-<meta name="description" content="Las 5 noticias más importantes de inteligencia artificial del día, en español.">
+<meta name="description" content="{e(descripcion[:300])}">
+<link rel="canonical" href="{e(url)}">
+<link rel="icon" href="{prefijo}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="IA del día" href="{SITIO}/feed.xml">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA del día">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Las 5 noticias de IA del día · {fecha_larga(dia)}">
+<meta property="og:description" content="{e(descripcion[:300])}">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{SITIO}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {{ --bg:#000; --card:#07100a; --ink:#e4f7ea; --muted:#7ea58a; --line:#163322; --accent:#22e36b; --accent-dim:#0f6b33;
           --mono:ui-monospace,"Cascadia Code",Consolas,monospace; }}
@@ -399,6 +506,18 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
   .metodo, .archivo {{ margin-top:40px; color:var(--muted); font-size:.9rem; }}
   .archivo ul {{ columns:2; padding-left:18px; }} .archivo a {{ color:var(--accent); }}
   .vacio {{ margin-top:30px; color:var(--muted); }}
+  .cuando {{ color:var(--muted); margin-left:6px; }}
+  .redes {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }}
+  .redes a {{ font-family:var(--mono); font-size:.8rem; color:var(--accent); text-decoration:none; border:1px solid var(--accent-dim);
+             border-radius:99px; padding:3px 12px; }}
+  .redes a:hover, .redes a:focus-visible {{ background:var(--accent); color:#000; }}
+  a:focus-visible {{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }}
+  .trans {{ margin-top:10px; font-size:.85rem; color:var(--muted); }}
+  .trans summary {{ cursor:pointer; color:var(--accent); font-family:var(--mono); font-size:.8rem; }}
+  .trans p {{ margin:8px 0 0; }}
+  footer {{ margin-top:40px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }}
+  footer a {{ color:var(--accent); }}
+  @media (prefers-reduced-motion:reduce) {{ * {{ transition:none !important; }} }}
   .video {{ display:flex; gap:22px; align-items:center; margin-top:28px; padding:18px; border:1px solid var(--accent-dim); border-radius:14px;
            background:linear-gradient(135deg, rgba(34,227,107,.08), var(--card) 60%); box-shadow:0 0 32px rgba(34,227,107,.08); }}
   .video video {{ width:230px; aspect-ratio:9/16; border-radius:10px; background:#000; flex:none; }}
@@ -416,15 +535,28 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
     <p class="tag">&gt; Inteligencia artificial · edición diaria</p>
     <h1>Las <span>5 noticias</span> de IA del día</h1>
     <p>{fecha_larga(dia)} · actualizado a las {dia:%H:%M} (hora de Argentina)</p>
+    <nav class="redes" aria-label="Seguinos">
+      <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
+      <a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a>
+      <a href="{SITIO}/feed.xml">RSS</a>
+    </nav>
   </header>
-  {bloque_video(video, prefijo)}
+  <main>
+  {bloque_video(video, prefijo, dia)}
   {''.join(tarjetas)}
   <section class="metodo">
     <strong>¿Cómo se elige?</strong> Cada día se leen {len(FUENTES)} fuentes y se agrupan los artículos que cuentan
     la misma historia. Score (0-100) = 50% importancia (evaluada por Claude) + 25% cobertura (cuántos medios la publican)
-    + 15% reputación de la fuente + 10% recencia. Los resúmenes son generados automáticamente; el link lleva a la nota original.
+    + 15% reputación de la fuente + 10% recencia. La cobertura pondera cada medio por su reputación, y una historia
+    que ya salió en los días anteriores solo vuelve si trae un desarrollo nuevo. Los resúmenes son generados
+    automáticamente; el link lleva a la nota original.
   </section>
   <section class="archivo"><strong>Ediciones anteriores</strong><ul>{enlaces}</ul></section>
+  </main>
+  <footer>
+    IA del día · Seguinos en <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> y
+    <a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a>, o suscribite por <a href="{SITIO}/feed.xml">RSS</a>.
+  </footer>
 </div></body>
 </html>
 """
@@ -433,6 +565,42 @@ def render(noticias: list[dict], dia: datetime, archivo: list[str], prefijo: str
 TRABAJO = RAIZ / "trabajo"
 CANDIDATAS_JSON = TRABAJO / "candidatas.json"
 EVALUACIONES_JSON = TRABAJO / "evaluaciones.json"
+
+
+def feed_rss(archivo: list[str], ediciones: int = 7) -> str:
+    """RSS 2.0 con las noticias de las últimas `ediciones` ediciones (5 por día)."""
+    from email.utils import format_datetime
+    e = html.escape
+    items = []
+    for clave in archivo[:ediciones]:
+        dia = datetime.fromisoformat(clave).replace(hour=9, tzinfo=ZONA)
+        for i, n in enumerate(json.loads((DATOS / f"{clave}.json").read_text(encoding="utf-8")), 1):
+            items.append(f"""  <item>
+    <title>{e(n["titulo"])}</title>
+    <link>{e(n["link"])}</link>
+    <guid isPermaLink="false">iadeldia-{clave}-{i}</guid>
+    <pubDate>{format_datetime(dia)}</pubDate>
+    <source url="{SITIO}/archivo/{clave}">IA del día · {fecha_larga(dia)}</source>
+    <description>{e(f"#{i} · Score {n['score']:.0f} · {n['medio']}. {n['resumen']} {n['descripcion']}")}</description>
+  </item>""")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>IA del día</title>
+  <link>{SITIO}/</link>
+  <description>Las 5 noticias más importantes de inteligencia artificial de cada día, en español.</description>
+  <language>es</language>
+{chr(10).join(items)}
+</channel>
+</rss>
+"""
+
+
+def sitemap(archivo: list[str]) -> str:
+    urls = [f"  <url><loc>{SITIO}/</loc><changefreq>daily</changefreq></url>"]
+    urls += [f"  <url><loc>{SITIO}/archivo/{d}</loc><lastmod>{d}</lastmod></url>" for d in archivo]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(urls) + "\n</urlset>\n")
 
 
 def publicar(noticias: list[dict], ahora: datetime) -> None:
@@ -446,8 +614,12 @@ def publicar(noticias: list[dict], ahora: datetime) -> None:
     video = ultimo_registro()
 
     archivo = sorted((p.stem for p in DATOS.glob("????-??-??.json")), reverse=True)
-    (DOCS / "archivo" / f"{clave}.html").write_text(render(noticias, dia, archivo, "../", video), encoding="utf-8")
+    (DOCS / "archivo" / f"{clave}.html").write_text(
+        render(noticias, dia, archivo, "../", video, url=f"{SITIO}/archivo/{clave}"), encoding="utf-8")
     (DOCS / "index.html").write_text(render(noticias, dia, archivo, "", video), encoding="utf-8")
+    (DOCS / "feed.xml").write_text(feed_rss(archivo), encoding="utf-8")
+    (DOCS / "sitemap.xml").write_text(sitemap(archivo), encoding="utf-8")
+    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").touch()
 
     print(f"\nEdición {clave}:")
@@ -464,7 +636,7 @@ def main() -> None:
         cands = seleccionar(ahora, solo_espanol=False)
         TRABAJO.mkdir(exist_ok=True)
         CANDIDATAS_JSON.write_text(json.dumps(cands, ensure_ascii=False, indent=2), encoding="utf-8")
-        (TRABAJO / "candidatas.txt").write_text(texto_candidatas(cands), encoding="utf-8")
+        (TRABAJO / "candidatas.txt").write_text(texto_candidatas(cands, recientes(ahora)), encoding="utf-8")
         (TRABAJO / "instrucciones.txt").write_text(
             INSTRUCCIONES + "\nFormato de salida (JSON):\n"
             + json.dumps(Evaluaciones.model_json_schema(), ensure_ascii=False, indent=2), encoding="utf-8")
