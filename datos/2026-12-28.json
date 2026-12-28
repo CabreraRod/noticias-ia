@@ -1,0 +1,95 @@
+[
+  {
+    "score": 82.2,
+    "componentes": {
+      "cobertura": 70,
+      "fuente": 100,
+      "recencia": 97,
+      "importancia": 80
+    },
+    "titulo": "China presenta ante su máximo órgano legislativo un proyecto de ley de IA para una primera revisión",
+    "resumen": "Según Xinhua, el proyecto de ley de inteligencia artificial de China llegó al máximo órgano legislativo del país para su primera lectura.",
+    "descripcion": "Sería la primera ley integral de IA del país; se trata de un paso formal inicial y aún no es norma vigente.",
+    "medio": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPN3M0YlZWdWhPZEV4LVc5TUUxaC12THVZY3Y1c3lYS1dIaThpeXp4X2g0MHZ5S2JwZ0lrZ0t3dzI1NW81UEl1ZVBQSkxfOEE5WDc2MFFLUml1dVU4VlFXcm9ucmNWODRHQ0JqOHJWb0g1LTNVU0RvTm1iRUJpUHJlZDJqdUw1aVdhS3VySlJyVk9DR1l4bHRFWXRfY1BoWEZpOXVwSFcwbWVvRUptQ3JoVzRpeHl1bElBOUE?oc=5",
+    "otros_medios": [
+      "South China Morning Post",
+      "StreetInsider",
+      "FXStreet"
+    ],
+    "fecha": "2026-12-28T02:28:57+00:00",
+    "titulo_original": "China submits draft AI bill to top legislature for first review, Xinhua reports"
+  },
+  {
+    "score": 69.2,
+    "componentes": {
+      "cobertura": 49,
+      "fuente": 90,
+      "recencia": 85,
+      "importancia": 70
+    },
+    "titulo": "Trump advierte a republicanos que la ley de control de chips haría 'inevitable' un ataque a Taiwán",
+    "resumen": "Un mensaje en nombre de Trump advirtió que los nuevos controles a la exportación de chips podrían terminar 'literalmente en la Tercera Guerra Mundial'.",
+    "descripcion": "Es un giro nuevo en el debate sobre la ley de restricciones a chips de IA: el propio Trump, según el reporte, advierte contra ella a su bancada.",
+    "medio": "TechCrunch",
+    "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+    "otros_medios": [
+      "Law Commentary"
+    ],
+    "fecha": "2026-12-27T22:15:00+00:00",
+    "titulo_original": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’"
+  },
+  {
+    "score": 64.7,
+    "componentes": {
+      "cobertura": 49,
+      "fuente": 90,
+      "recencia": 90,
+      "importancia": 60
+    },
+    "titulo": "La IA de Anthropic empuja a las empresas de software tradicionales a concentrarse y buscar adquisiciones",
+    "resumen": "Según El País, la IA de Anthropic presiona a las compañías de software tradicionales hacia la consolidación y las compras.",
+    "descripcion": "Muestra cómo los modelos de IA generativa están reconfigurando el negocio del software establecido.",
+    "medio": "EL PAÍS",
+    "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQVDNBcU81VEFmR01ZbFFDR0xob1B5NklUbTJnc0RYZENQb0hLVWU2LWhoWExvOTZ0LWM3Qk5TcWl3NjNMQjVMTTlDdklxWExiUndxMHVjYkE4ZFhRZWt2TlBoOTA1c1Z2LVVkaGFIQ1ZaVUd0eU1qUjgzZXJCWU4zdFZveWY4X1htSVZWbENzTGM4b1BxaTRUVndfYm8ybnBhNm5iNTh5LWUxd0gtaDVuUUc1eHgyTmdmT3ZmS05YU0dBeWhVNUdoWGV6Z2FtckdISC05ZkRsVTllV1BKLVhiTmxEcFNfWGNDRXc1VFZ6UUxFQlnSAYcCQVVfeXFMTjFZTV9IVUE0NDFQYzZKWFhyeTZDdGRvVkxjVVpBZjB5aWc3SERQQW1Va2lDSTI3bXVHVWlhUzhZNDlMdXN3MjVfZ0taYW9jN0xCTmhuVGVSTjNOZmN3V3lXSnZkbVZpZXFEQXRCUWVUSWZseVY2aGRJNTV5S1JTZTdZanZJSmRfRGVXcFFGVWtBalAxOUtLZ1dBa0ZZQ2FDdXV6SGVtZGhRT1ZPOGI4c2twQ0NwMVo5MWctZGN1cFBhaUtQcmpjMi0wVm9RdXp1amk4NmluOGhDMkh2MUFiOWFSRDNqaW42cUwzMHlzd1ZvTEZnbzVoamVldlJnSElpOHV5b2xzclE?oc=5",
+    "otros_medios": [
+      "TradingView"
+    ],
+    "fecha": "2026-12-28T04:15:00+00:00",
+    "titulo_original": "La IA de Anthropic fuerza a las compañías tradicionales de software a la concentración y la búsqueda de adquisiciones"
+  },
+  {
+    "score": 59.4,
+    "componentes": {
+      "cobertura": 39,
+      "fuente": 100,
+      "recencia": 97,
+      "importancia": 50
+    },
+    "titulo": "Explicación: cómo los riesgos cibernéticos de la IA afectan a las finanzas y a los consumidores",
+    "resumen": "Reuters explica qué implica para los consumidores que la IA aumente los riesgos cibernéticos en las firmas financieras.",
+    "descripcion": "Tema en alza tras el hackeo con IA a empresas de pagos en China.",
+    "medio": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcldFVzFQSnVhWVBDYnV6ZUcxclMwbDhrb1ZGUTdBMzB3R1Y2OWdCa1U0R0JVT1JZVF9LZ1U5YVJxSDh6ZlVfUUV5S1RtUUcyQmt4TGcwNm16elVCclBxTUJIdl9kemdCMEVGTGduLVZMOWpFaHl5MDVxNEl2QWJTdU1wX1V5akIyX2h5RVhiYWplcWw4RWhzNFMyTGIwUXBFVDEyamNmd3ZlVGVudVY4eGxDNnJLMG1MWWc?oc=5",
+    "otros_medios": [],
+    "fecha": "2026-12-28T11:04:39+00:00",
+    "titulo_original": "Explainer: As AI raises cyber risks for financial firms, what does it mean for consumers?"
+  },
+  {
+    "score": 57.1,
+    "componentes": {
+      "cobertura": 30,
+      "fuente": 70,
+      "recencia": 92,
+      "importancia": 60
+    },
+    "titulo": "Un programador descubre cómo Anthropic rastreaba a usuarios de Claude tras el cierre de sus cuentas",
+    "resumen": "Un desarrollador chino conocido como WJZ-P, tras perder cuentas de pago, investigó la app de Claude y halló un 'malware', según Xataka.",
+    "descripcion": "Se suma a las críticas a Anthropic por bloqueos de cuentas y restricciones; es una afirmación de un solo medio.",
+    "medio": "Xataka",
+    "link": "https://www.xataka.com/robotica-e-ia/programador-quiso-averiguar-que-claude-le-cerro-dos-cuentas-termino-descubriendo-como-anthropic-espiaba-a-sus-usuarios",
+    "otros_medios": [],
+    "fecha": "2026-12-28T09:30:33+00:00",
+    "titulo_original": "Un programador quiso averiguar por qué Claude le cerró dos cuentas. Terminó descubriendo cómo Anthropic espiaba a sus usuarios"
+  }
+]

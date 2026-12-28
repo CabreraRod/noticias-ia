@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-28",
+  "video": "videos/2026-12-28.mp4",
+  "noticias": [
+    {
+      "titulo": "El papa León XIV alerta sobre la IA y las guerras en su mensaje de Navidad",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2RRZlBoVWt1VllULW5TN1BPNDZXX3RTRjd6eVJyVDRzMl9GMmtwS01XRFlxWi1ESTN1cERFWlFKSFZVdlkyREdKbGlCYVdLV3VIVUcyNTNTLW5Ub2NVZXQ1VWt5VEdyRGVQZWJnbmVKOVVfYmw5VGlDVHVfTXNIWTA4WW1SSTJ1NjZCeThnRVF5V2Z3X0tDejZQMEk?oc=5",
+      "medio": "Reuters",
+      "score": 84.1,
+      "edicion": "2026-12-26"
+    },
+    {
+      "titulo": "El Congreso de EE UU abre un frente con China por los chips de IA",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSkFmcFFtSjhTdW55T1h1Q09KMVY2dnVLQTVHQkViV3dTV0VrMTR0Zzh5ZlZ3Vlppcm82bWV1MFV1UGFLTmRBVTloY3ZWZFg1TjBvY2tDR2RXY1JpUGdFN1pjdDFubnNQMFg1WTc1RWVlR3RCU1lnMWZuY2FMWFFBeWwta2ZCb21DbC1qYTNuZGliMWE0Y1VXRlc3YXB3LUt2OW1ZdXItUjZmbzA1VUZFc0FsSzQtSVFZZUwwcFB1M2hwbW5wVUHSAdoBQVVfeXFMTm9RVUFQeWlPOVJTM0xzU0w2UmdhOFZ1MzljX25EZ01iY1dTU0gyYjQxaWlTNDFpN3VWME9pT05CSE43UkozN0V0blFRRi1GbUVpaWNpTFdNOEpvdzBHUXktOWNYMk1CNC1GMDZmYTIzeUFJS0hMamZ2bno4ZWZDVXFiTXEzSWVDWVdsZHl0S1Vwa3N4dVMtVjk3VW9xTFZJUmNwUjBoeUpkZzRKOFRNay1Wblc5Y0N0T2g1SUpGdFVRbDA1RXRCNmRhN0JOUzBKZzltWWphN2YwNGc?oc=5",
+      "medio": "EL PAÍS",
+      "score": 82.2,
+      "edicion": "2026-12-23"
+    },
+    {
+      "titulo": "El Senado de EE. UU. aprueba nuevos controles a la exportación de chips",
+      "link": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "medio": "TechCrunch",
+      "score": 79.2,
+      "edicion": "2026-12-21"
+    },
+    {
+      "titulo": "OpenAI presenta Voyager, un programa de acceso a los próximos avances de IA",
+      "link": "https://openai.com/index/voyager",
+      "medio": "OpenAI",
+      "score": 75.7,
+      "edicion": "2026-12-22"
+    },
+    {
+      "titulo": "El Congreso de EE.UU. aprobó restricciones a la exportación de chips para limitar a China",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPRUYwR25VNmhOZ19EQUh5UnhPNG1Ta0RLN3NETEM0eXcwREt3dG4tQVN0S3I1UWw1ZW1hd25DVkotY201Sk5jU2kya2YydVduSEVZdzEteTNCZmZXRWtLOWMzMEN5SVB4Rk85RndpWU9vX3piNFA3OVV0NTJJN2lqUXBjODFEYjNtNWJoUDB6RFI0NmFyTjRDd0tzYjBTaVN0eDAzT2NSNlNOdVRiR3VkaVYxSW96YkREbVJFaDFKRW8zbXVpV0kyQXA1TE9QeTlVaW01TE1OcXNpYUJmT3hJaWRlczdRRHNweWZsT3NhUUJOQ3o2cUVrY2lB0gGUAkFVX3lxTE9WZVlPWEsxZllFT3p4Yk9aUktNdUt0bjE3MkE4Zmt5WGd3OTF5MTEzdkhWUEdlVVVhTTVIMzF5S1ZhODkyOTZGb1ZiRU5kWURGVmhuazVGRVE4dGV2WUFGSERMcmVjMHdZR1hhZTNYTlA4aFFlYVJmM2RMT1VMZE5Odll2VzBmcGtjMW83UVphNWdHd1BsMExFak5GZi1ITk83X0VpVVVVelU3SVlnRjgtOW9WbmhROHRFNk9MRjl6emdPUEpPUjg0MDVnSHJHUHFsaUZOb2dKUHI1b0w4X1RzY2V2eXRyQ0pmQVRIdnNZVUR4SjhsTUxwcTFfMUdCci15ZXF3T1lmVzBYeTFRZVdGXzhHYw?oc=5",
+      "medio": "Infobae",
+      "score": 73.2,
+      "edicion": "2026-12-22"
+    }
+  ],
+  "guion": {
+    "parte1": "Hola, hola, soy Lucía y esto es IA del día, el resumen de la semana. Número uno: el papa León catorce alertó en Navidad sobre los riesgos de la inteligencia artificial y las guerras. Número dos: el Congreso de Estados Unidos abre un frente con China por los chips de IA. Número tres: el Senado aprobó nuevos controles a la exportación de chips.",
+    "parte2": "Número cuatro: OpenAI presentó Voyager, un programa que da acceso a empresas e investigadores a sus próximos avances de IA. Número cinco: el Congreso aprobó restricciones a la exportación de chips para limitar el acceso de China. Eso es todo. Todas las noticias están en la página. ¡Nos vemos el lunes que viene!"
+  }
+}
