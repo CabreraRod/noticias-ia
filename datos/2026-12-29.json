@@ -1,0 +1,89 @@
+[
+  {
+    "score": 72.2,
+    "componentes": {
+      "cobertura": 36,
+      "fuente": 90,
+      "recencia": 97,
+      "importancia": 80
+    },
+    "titulo": "Anthropic retira de Claude Desktop un módulo que recopilaba datos de equipos sin avisar",
+    "resumen": "Tras las críticas, Anthropic quitó el módulo 'Umber Finch', que hacía 153 consultas al sistema de algunos usuarios.",
+    "descripcion": "Un desarrollador chino, WildVariable, descubrió el módulo no divulgado, que fue calificado de 'spyware'. El episodio reaviva el debate sobre la confianza en herramientas de IA con acceso total al equipo.",
+    "medio": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "otros_medios": [],
+    "fecha": "2026-12-29T11:11:29+00:00",
+    "titulo_original": "Anthropic removes Claude feature that silently scanned your devices"
+  },
+  {
+    "score": 62.6,
+    "componentes": {
+      "cobertura": 46,
+      "fuente": 80,
+      "recencia": 90,
+      "importancia": 60
+    },
+    "titulo": "El Gobierno argentino pide explicaciones a Meta por restringir otras IA en WhatsApp",
+    "resumen": "El Gobierno le pidió explicaciones a Meta por las restricciones a otras IA en WhatsApp.",
+    "descripcion": "El pedido pone el foco regulatorio sobre el acceso de asistentes de IA de terceros a una plataforma de mensajería masiva.",
+    "medio": "La Nación",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWmVPaEc0U2E1LXBPWGdUeENfNmRSUV9QeVpVR1BJMmhNU0NiRGFOY3RoSFpFOEIyUVdvY2QyNG5BMzN1S0xFLUE3Y0VGWmMtUHdNYlp6enZKempmdzl5YlZRdENQQkNheVlLdGxFLW5SWFAzdVVweGFJNTRzdy0tekNhdXdjYXk3U3p5dWNRRmF0OVlQYU5fMmp2enhuaEI4V0l2NTdoRm5EUHJHekI3QTJJQ013RXowai14ekFYMFhOUUF5S2k1MW1najVWZzlWVGc?oc=5",
+    "otros_medios": [
+      "qpasó"
+    ],
+    "fecha": "2026-12-28T18:17:00+00:00",
+    "titulo_original": "El Gobierno le pidió explicaciones a Meta por las restricciones a otras IA en WhatsApp"
+  },
+  {
+    "score": 61.0,
+    "componentes": {
+      "cobertura": 34,
+      "fuente": 85,
+      "recencia": 97,
+      "importancia": 60
+    },
+    "titulo": "Prepárate para la IA en el cerebro",
+    "resumen": "Wired señala que los entusiastas de la IA ahora quieren fusionar inteligencia humana y artificial mediante interfaces cerebro-computadora.",
+    "descripcion": "El texto apunta a una tendencia que combina neurotecnología e IA, con debate ético asociado.",
+    "medio": "Wired",
+    "link": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
+    "otros_medios": [],
+    "fecha": "2026-12-29T11:00:00+00:00",
+    "titulo_original": "Get Ready for AI in Your Brain"
+  },
+  {
+    "score": 60.7,
+    "componentes": {
+      "cobertura": 34,
+      "fuente": 85,
+      "recencia": 93,
+      "importancia": 60
+    },
+    "titulo": "Los peores hackeos de 2026",
+    "resumen": "Wired repasa las mayores amenazas digitales del año, incluidas brechas con agentes de IA secretos.",
+    "descripcion": "El resumen menciona ataques a servicios de agua de EE.UU. y a electrodomésticos conectados.",
+    "medio": "Wired",
+    "link": "https://www.wired.com/story/the-worst-hacks-of-2026/",
+    "otros_medios": [],
+    "fecha": "2026-12-29T10:00:00+00:00",
+    "titulo_original": "The Worst Hacks of 2026"
+  },
+  {
+    "score": 59.9,
+    "componentes": {
+      "cobertura": 36,
+      "fuente": 90,
+      "recencia": 74,
+      "importancia": 60
+    },
+    "titulo": "El consumo eléctrico de la IA se dispara mientras el PP plantea derogar el decreto de centros de datos",
+    "resumen": "EL PAÍS informa del aumento del consumo de luz por IA y de la propuesta del PP de derogar el decreto sobre centros de datos.",
+    "descripcion": "Une el impacto energético de la IA con una disputa política en España.",
+    "medio": "EL PAÍS",
+    "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPWkVVRGd0b0NxVGFNUVpqYlMxZUtiNGk2LXYwVW9uOE1rb1dtbjZNeEFyMF9CQWRHaEYweHRTZWhIOXJLcUk2bDBYTmdXQlkwZHFNN084VHZoZnh2UHhGN19TeklDQk0wVUl2dW1IV00xRENqVjhPUWt1MnpLc0xKcnNFUWpsV0FDc2ZVczBEekVBM2RiODBoQ3hCTG9mbXd6UkpvaUZCdUFKeDl3VU5IeEhva01mekhlcDNzNVRfVHhZbUY1bFpIcGpZdDdqaVJUWEhHUm9sUXJfZ9IB7gFBVV95cUxNWWltbE5VX05iR08xREJzOUpMeUs0MGduNXhaLW5GVGY2cUxMUG1odGZqOEZ3WUN5Tmx1V1kyNHp6VElqN1B4UlRtWkpWX204MFBFdXhVY1NXODJPM2QzVm9wa1NwWmlQdURzZlJGaG1tSE1kY1lyMUo5dl9tdDg3WC0wRzduLWZKYkhBVFdOUjN6ODZ5a2h4bi04aEFwcEo3WWpDbWtkcVppUTBKYVYxSG8yY1B5WUd0VzZIV0llSHZlZGFjd1A2ZEVuc2RDYU5qeXlhOFBTZXFWSDQ4TmtfeUx3U0hvck5WSnJTRF9R?oc=5",
+    "otros_medios": [],
+    "fecha": "2026-12-29T04:15:00+00:00",
+    "titulo_original": "El consumo de luz para IA se dispara mientras el PP plantea derogar el decreto de centros de datos"
+  }
+]
