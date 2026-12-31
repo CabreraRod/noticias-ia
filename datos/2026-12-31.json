@@ -1,0 +1,91 @@
+[
+  {
+    "score": 66.7,
+    "componentes": {
+      "cobertura": 30,
+      "fuente": 70,
+      "recencia": 88,
+      "importancia": 80
+    },
+    "titulo": "SpaceX entrenó a Grok con respuestas de Claude durante más de un año hasta ser descubierta",
+    "resumen": "Según The New York Times, ingenieros de SpaceX usaron modelos de Anthropic para entrenar a Grok y sortearon los bloqueos.",
+    "descripcion": "El plan era reunir un millón de ejemplos de programación de Claude, pero se detuvo en 100.000; los ingenieros perdieron el acceso de forma permanente. Musk respondió que él cortó el acceso, no Anthropic.",
+    "medio": "Xataka",
+    "link": "https://www.xataka.com/robotica-e-ia/spacex-entreno-a-grok-respuestas-claude-que-le-pillaron-elon-musk-responde-no-nos-cortaron-ellos-corte-yo",
+    "otros_medios": [],
+    "fecha": "2026-12-31T08:29:00+00:00",
+    "titulo_original": "SpaceX entrenó a Grok con respuestas de Claude hasta que le pillaron. Elon Musk responde: \"No nos cortaron ellos, los corté yo\""
+  },
+  {
+    "score": 65.1,
+    "componentes": {
+      "cobertura": 39,
+      "fuente": 100,
+      "recencia": 54,
+      "importancia": 70
+    },
+    "titulo": "La NSA advierte que la IA amenaza el cifrado de mensajería y banca",
+    "resumen": "The New York Times informa que la NSA alertó sobre la amenaza de la IA al cifrado en mensajería, banca y más.",
+    "descripcion": "La advertencia viene de una agencia de seguridad clave y apunta a la base de la seguridad digital cotidiana.",
+    "medio": "The New York Times",
+    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbUJmZEl4bzZNUE5rbDByUXRMREdvZS1mc3ZzelprRGpWQWpqVDFFRzZrV2YyOXU0UkcwWUZHd0cxLTB2TTlHXzJhOTNqMDRjSmFfcFdZQUVFTUppbDdONFlTd3hlUjBjNG1LOW5QeXBzN3VqQ2Q4VmprZ2ZOZkFuTmFTZw?oc=5",
+    "otros_medios": [],
+    "fecha": "2026-12-30T22:22:52+00:00",
+    "titulo_original": "N.S.A. Warns of A.I.’s Threat to Encryption for Messaging, Banking and More"
+  },
+  {
+    "score": 62.4,
+    "componentes": {
+      "cobertura": 36,
+      "fuente": 90,
+      "recencia": 100,
+      "importancia": 60
+    },
+    "titulo": "El centro de datos de Meta en Luisiana, la gran disputa energética de 2026",
+    "resumen": "El centro de datos de IA de Meta en Luisiana, de 27.000 millones de dólares, iba a consumir el triple de electricidad que Nueva Orleans.",
+    "descripcion": "La empresa eléctrica Entergy planeaba construir tres nuevas centrales de gas para abastecer el proyecto. Muestra el peso energético que adquirió la infraestructura de IA.",
+    "medio": "The Verge",
+    "link": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+    "otros_medios": [],
+    "fecha": "2026-12-31T12:00:00+00:00",
+    "titulo_original": "2026’s biggest power play"
+  },
+  {
+    "score": 61.8,
+    "componentes": {
+      "cobertura": 61,
+      "fuente": 50,
+      "recencia": 90,
+      "importancia": 60
+    },
+    "titulo": "El jefe de IA de Meta pidió disculpas tras insultar a los humanos al compararlos con la IA",
+    "resumen": "El responsable de IA de Meta se disculpó por un insulto a los humanos en una comparación con la inteligencia artificial.",
+    "descripcion": "Es un desarrollo sobre sus polémicas declaraciones previas, que ya habían circulado en la edición anterior.",
+    "medio": "La Voz del Interior",
+    "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZUhJakliUVd0T0k2NktiallWU2NBYzI0dW9EaXJUcG8teWdjMDN6Tk9MYm1aUDJxVkJTTC1lbzFPS0Rnd2tiRzR3MVYwZGdGc1hCTHA3Z1B5U1dRZFJEX2U3a3I1aEoyYXNLNWlibkNOLWVJYjR1SkxRRkN6OG5nUXZrZFpmYV9CVW1HZlQ5dUVkbEVyVnBQSUtpTWpuVlRxSWVoNVNLaHpqYVNYY0dZbVo5QXVWVm9QbHU1YXdpUWJvUTRjZTlvaEpPQWZXLV9kN3lMUUx5VXREVU9mVlA0cV9n?oc=5",
+    "otros_medios": [
+      "Lmneuquen.com",
+      "Página|12",
+      "Contexto Tucumán"
+    ],
+    "fecha": "2026-12-31T00:04:59+00:00",
+    "titulo_original": "\"Retards\". El jefe de inteligencia artificial de Meta pidió disculpas tras insultar a los humanos al compararlos con la IA"
+  },
+  {
+    "score": 59.0,
+    "componentes": {
+      "cobertura": 39,
+      "fuente": 100,
+      "recencia": 93,
+      "importancia": 50
+    },
+    "titulo": "¿Genera la IA ideas nuevas? Incluso los escépticos admiten que podría",
+    "resumen": "The New York Times plantea que incluso los escépticos aceptan ahora que la IA podría generar ideas nuevas.",
+    "descripcion": "El debate sobre la capacidad creativa de la IA es central para medir su alcance real.",
+    "medio": "The New York Times",
+    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81RlZjclNhdkJxNnQ2cVZLOWhFOUVUV2lXV1dOY2V6RWVSTVYzZ3hYVFZDbG9jdFRqMHZIYWJUcDE1N0RFOGxzS29LRms1bnZEUkZMalFGczBSZ0F1RGVQQWFvNmYyelgzbW9NOVJMX0hpSjlCSk1zTkd3?oc=5",
+    "otros_medios": [],
+    "fecha": "2026-12-31T10:01:21+00:00",
+    "titulo_original": "Is A.I. Generating New Ideas? Even Skeptics Now Say It Might Be."
+  }
+]
