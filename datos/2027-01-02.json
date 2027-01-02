@@ -1,0 +1,99 @@
+[
+  {
+    "score": 82.5,
+    "componentes": {
+      "cobertura": 98,
+      "fuente": 90,
+      "recencia": 95,
+      "importancia": 70
+    },
+    "titulo": "Entran en vigor nuevas leyes tecnológicas de 2027 sobre IA y redes sociales",
+    "resumen": "Desde hoy rigen en varios estados de EE. UU. nuevas reglas sobre IA y redes sociales, como transparencia para empresas de modelos de frontera.",
+    "descripcion": "Las normas incluyen prohibir los feeds algorítmicos para menores y exigir avisos sobre deepfakes de IA. Marcan un giro hacia la regulación estatal de la tecnología.",
+    "medio": "The Verge",
+    "link": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+    "otros_medios": [
+      "The Guardian",
+      "Hungarian Conservative",
+      "FOX21 News Colorado",
+      "NH Journal",
+      "Marietta Daily Journal",
+      "nny360.com"
+    ],
+    "fecha": "2027-01-01T13:00:00+00:00",
+    "titulo_original": "Meet the new tech laws of 2027"
+  },
+  {
+    "score": 72.7,
+    "componentes": {
+      "cobertura": 49,
+      "fuente": 90,
+      "recencia": 70,
+      "importancia": 80
+    },
+    "titulo": "Anthropic admite que envió por error títulos de chats y datos de ubicación a Sift",
+    "resumen": "Anthropic reconoció que envió «sin querer» títulos de chats de Claude y datos de ubicación a la plataforma antifraude Sift durante más de dos años.",
+    "descripcion": "La empresa dijo que Sift no necesita todos esos datos y que no debió enviarlos. El caso reaviva el debate sobre privacidad en los asistentes de IA.",
+    "medio": "The Verge",
+    "link": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+    "otros_medios": [
+      "Business Standard"
+    ],
+    "fecha": "2027-01-01T16:56:47+00:00",
+    "titulo_original": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+  },
+  {
+    "score": 69.0,
+    "componentes": {
+      "cobertura": 56,
+      "fuente": 75,
+      "recencia": 86,
+      "importancia": 70
+    },
+    "titulo": "Nueva York pone en vigor una ley que obliga a reportar incidentes críticos de IA en 72 horas",
+    "resumen": "Las empresas de IA en Nueva York deberán reportar incidentes críticos de seguridad en un plazo de 72 horas.",
+    "descripcion": "Es una de las regulaciones estatales que empiezan a regir y aumenta la exigencia de transparencia a los desarrolladores de IA.",
+    "medio": "Infobae",
+    "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPcHYwMGp6QUxLQmJkOGRrWEx0d0g1c2NRcnM3cUk3VXU5cldUaDdlV0R2ZjJfaW5iRWprU0VSM2pPbGNfWE1rNXRxT1lNWHBiYnpOWGgtNGtKc0RsR2g3aDR3Q2RWU1FrN1FqWGowdlpMN204WkVmQUFoZzhBTmZHdl9IT2RjWUpCT09CazdOd2lFVXRJMFhKTUVJRzVaQnJ1TGk4RG5GeFdfZlFRbko5djhWcnRhVmNlQTJUdVBjWWFGUTdmdXZqM3ZpLW1HYXJGSXYxV1VRWV9yTGcwNjNrR0JIYzJPdk9HWVVfZHJURThlSlVBMW83RDd6aHlqVW9f0gGbAkFVX3lxTFB6N1Q3REJibjNnMnk4eUtkdGZaN0VZSllXVTdCZHJNMTk0SkpNR3IwT3hVaHB6WkNvcHNBTU44SC03bWFYUVJsQ0ZjLVFnOTk0YzVfU1l5TnloNWdCR3ZZeVFxd3AwM1hGZVBSSGNSRlR1S0dXbW5FNXdGZmhQR0dJOWtFYTlNVVhFdHZhaFhzSmdzaDdJSGppRFA0WldUeWhiQkxsYy02RGR2QWtBblM1YndvSE5vNVZZajVYV0dZZmdnYnBCd1hrOGsxWWtoNjRsOFFKdEZGa1lmV2kyeG4wZjNabHROeWZISUlORi1LbWZqUS10MklsTFJmUzgwb0wtUE1sQ1BzMzFMdGw1RmN6eVE1OGdfMmoydjA?oc=5",
+    "otros_medios": [
+      "Cadena 3 Argentina",
+      "Cryptopolitan"
+    ],
+    "fecha": "2027-01-01T15:58:00+00:00",
+    "titulo_original": "Nueva York puso en vigor una ley que obliga a las empresas de IA a reportar incidentes críticos de seguridad en 72 horas"
+  },
+  {
+    "score": 64.3,
+    "componentes": {
+      "cobertura": 39,
+      "fuente": 100,
+      "recencia": 97,
+      "importancia": 60
+    },
+    "titulo": "Los ataques de hacking asistidos por IA se multiplican y el efectivo vuelve a ganar terreno",
+    "resumen": "Según The New York Times, los ataques informáticos asistidos por IA aumentan y el dinero en efectivo vuelve a ganar terreno.",
+    "descripcion": "La nota se limita a lo que dice el título, sin más detalles disponibles.",
+    "medio": "The New York Times",
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1zcDJST19OYUo4WDUxaVIycGVYNUhISURfaGdrN2FjSXZPODBXY3RVSnpyRTRvYmVES0YwWTctYXBXYzNCckhCOHlRaXVBMmhQWXFWT2tGcUxOYjJPdENDVk54X0VRWUNJdjN0OURkM3d6cXJz?oc=5",
+    "otros_medios": [],
+    "fecha": "2027-01-02T11:00:10+00:00",
+    "titulo_original": "A Comeback for Cash as A.I.-Assisted Hacking Attacks Multiply"
+  },
+  {
+    "score": 62.5,
+    "componentes": {
+      "cobertura": 36,
+      "fuente": 90,
+      "recencia": 50,
+      "importancia": 70
+    },
+    "titulo": "Plaud informa una filtración: un hacker pudo acceder a grabaciones y conversaciones privadas",
+    "resumen": "Plaud anunció una brecha de datos en la que un hacker accedió a grabaciones, transcripciones o resúmenes de IA.",
+    "descripcion": "Plaud es una de las marcas más populares de grabadoras de voz con IA, por lo que la filtración puede afectar a muchas personas.",
+    "medio": "The Verge",
+    "link": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+    "otros_medios": [],
+    "fecha": "2027-01-01T21:08:31+00:00",
+    "titulo_original": "Plaud says a hacker may have accessed your private recordings and conversations"
+  }
+]

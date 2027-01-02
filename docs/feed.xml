@@ -6,6 +6,46 @@
   <description>Las 5 noticias más importantes de inteligencia artificial de cada día, en español.</description>
   <language>es</language>
   <item>
+    <title>Entran en vigor nuevas leyes tecnológicas de 2027 sobre IA y redes sociales</title>
+    <link>https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027</link>
+    <guid isPermaLink="false">iadeldia-2027-01-02-1</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 -0300</pubDate>
+    <source url="https://iadeldia.vercel.app/archivo/2027-01-02">IA del día · Sábado 2 de enero de 2027</source>
+    <description>#1 · Score 82 · The Verge. Desde hoy rigen en varios estados de EE. UU. nuevas reglas sobre IA y redes sociales, como transparencia para empresas de modelos de frontera. Las normas incluyen prohibir los feeds algorítmicos para menores y exigir avisos sobre deepfakes de IA. Marcan un giro hacia la regulación estatal de la tecnología.</description>
+  </item>
+  <item>
+    <title>Anthropic admite que envió por error títulos de chats y datos de ubicación a Sift</title>
+    <link>https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift</link>
+    <guid isPermaLink="false">iadeldia-2027-01-02-2</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 -0300</pubDate>
+    <source url="https://iadeldia.vercel.app/archivo/2027-01-02">IA del día · Sábado 2 de enero de 2027</source>
+    <description>#2 · Score 73 · The Verge. Anthropic reconoció que envió «sin querer» títulos de chats de Claude y datos de ubicación a la plataforma antifraude Sift durante más de dos años. La empresa dijo que Sift no necesita todos esos datos y que no debió enviarlos. El caso reaviva el debate sobre privacidad en los asistentes de IA.</description>
+  </item>
+  <item>
+    <title>Nueva York pone en vigor una ley que obliga a reportar incidentes críticos de IA en 72 horas</title>
+    <link>https://news.google.com/rss/articles/CBMigAJBVV95cUxPcHYwMGp6QUxLQmJkOGRrWEx0d0g1c2NRcnM3cUk3VXU5cldUaDdlV0R2ZjJfaW5iRWprU0VSM2pPbGNfWE1rNXRxT1lNWHBiYnpOWGgtNGtKc0RsR2g3aDR3Q2RWU1FrN1FqWGowdlpMN204WkVmQUFoZzhBTmZHdl9IT2RjWUpCT09CazdOd2lFVXRJMFhKTUVJRzVaQnJ1TGk4RG5GeFdfZlFRbko5djhWcnRhVmNlQTJUdVBjWWFGUTdmdXZqM3ZpLW1HYXJGSXYxV1VRWV9yTGcwNjNrR0JIYzJPdk9HWVVfZHJURThlSlVBMW83RDd6aHlqVW9f0gGbAkFVX3lxTFB6N1Q3REJibjNnMnk4eUtkdGZaN0VZSllXVTdCZHJNMTk0SkpNR3IwT3hVaHB6WkNvcHNBTU44SC03bWFYUVJsQ0ZjLVFnOTk0YzVfU1l5TnloNWdCR3ZZeVFxd3AwM1hGZVBSSGNSRlR1S0dXbW5FNXdGZmhQR0dJOWtFYTlNVVhFdHZhaFhzSmdzaDdJSGppRFA0WldUeWhiQkxsYy02RGR2QWtBblM1YndvSE5vNVZZajVYV0dZZmdnYnBCd1hrOGsxWWtoNjRsOFFKdEZGa1lmV2kyeG4wZjNabHROeWZISUlORi1LbWZqUS10MklsTFJmUzgwb0wtUE1sQ1BzMzFMdGw1RmN6eVE1OGdfMmoydjA?oc=5</link>
+    <guid isPermaLink="false">iadeldia-2027-01-02-3</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 -0300</pubDate>
+    <source url="https://iadeldia.vercel.app/archivo/2027-01-02">IA del día · Sábado 2 de enero de 2027</source>
+    <description>#3 · Score 69 · Infobae. Las empresas de IA en Nueva York deberán reportar incidentes críticos de seguridad en un plazo de 72 horas. Es una de las regulaciones estatales que empiezan a regir y aumenta la exigencia de transparencia a los desarrolladores de IA.</description>
+  </item>
+  <item>
+    <title>Los ataques de hacking asistidos por IA se multiplican y el efectivo vuelve a ganar terreno</title>
+    <link>https://news.google.com/rss/articles/CBMidEFVX3lxTE1zcDJST19OYUo4WDUxaVIycGVYNUhISURfaGdrN2FjSXZPODBXY3RVSnpyRTRvYmVES0YwWTctYXBXYzNCckhCOHlRaXVBMmhQWXFWT2tGcUxOYjJPdENDVk54X0VRWUNJdjN0OURkM3d6cXJz?oc=5</link>
+    <guid isPermaLink="false">iadeldia-2027-01-02-4</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 -0300</pubDate>
+    <source url="https://iadeldia.vercel.app/archivo/2027-01-02">IA del día · Sábado 2 de enero de 2027</source>
+    <description>#4 · Score 64 · The New York Times. Según The New York Times, los ataques informáticos asistidos por IA aumentan y el dinero en efectivo vuelve a ganar terreno. La nota se limita a lo que dice el título, sin más detalles disponibles.</description>
+  </item>
+  <item>
+    <title>Plaud informa una filtración: un hacker pudo acceder a grabaciones y conversaciones privadas</title>
+    <link>https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder</link>
+    <guid isPermaLink="false">iadeldia-2027-01-02-5</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 -0300</pubDate>
+    <source url="https://iadeldia.vercel.app/archivo/2027-01-02">IA del día · Sábado 2 de enero de 2027</source>
+    <description>#5 · Score 62 · The Verge. Plaud anunció una brecha de datos en la que un hacker accedió a grabaciones, transcripciones o resúmenes de IA. Plaud es una de las marcas más populares de grabadoras de voz con IA, por lo que la filtración puede afectar a muchas personas.</description>
+  </item>
+  <item>
     <title>China presenta su primera gran ley de IA: 81 artículos para controlar una tecnología estratégica</title>
     <link>https://www.xataka.com/robotica-e-ia/china-tiene-mesa-su-gran-ley-ia-81-articulos-para-controlar-tecnologia-estrategica</link>
     <guid isPermaLink="false">iadeldia-2027-01-01-1</guid>
@@ -244,46 +284,6 @@
     <pubDate>Sun, 27 Dec 2026 09:00:00 -0300</pubDate>
     <source url="https://iadeldia.vercel.app/archivo/2026-12-27">IA del día · Domingo 27 de diciembre de 2026</source>
     <description>#5 · Score 59 · CTech. Los inspectores fiscales de Israel incorporan IA y cada declaración será analizada. Según Ynetnews y CTech, la autoridad tributaria de Israel mejora sus herramientas con IA y todas las declaraciones de impuestos serán revisadas.</description>
-  </item>
-  <item>
-    <title>El papa León XIV alerta sobre la IA y las guerras en su mensaje de Navidad</title>
-    <link>https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2RRZlBoVWt1VllULW5TN1BPNDZXX3RTRjd6eVJyVDRzMl9GMmtwS01XRFlxWi1ESTN1cERFWlFKSFZVdlkyREdKbGlCYVdLV3VIVUcyNTNTLW5Ub2NVZXQ1VWt5VEdyRGVQZWJnbmVKOVVfYmw5VGlDVHVfTXNIWTA4WW1SSTJ1NjZCeThnRVF5V2Z3X0tDejZQMEk?oc=5</link>
-    <guid isPermaLink="false">iadeldia-2026-12-26-1</guid>
-    <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
-    <source url="https://iadeldia.vercel.app/archivo/2026-12-26">IA del día · Sábado 26 de diciembre de 2026</source>
-    <description>#1 · Score 84 · Reuters. El papa pidió un &#x27;despertar&#x27; de las conciencias ante los riesgos de la inteligencia artificial y los conflictos bélicos. El papa León XIV aprovechó su tradicional mensaje navideño para advertir sobre los riesgos de la inteligencia artificial y destacar el sufrimiento de los niños en zonas de conflicto. La noticia fue cubierta por numerosos medios internacionales.</description>
-  </item>
-  <item>
-    <title>El rey Carlos advierte en Navidad que la IA &#x27;no debe eclipsar a la humanidad&#x27;</title>
-    <link>https://news.google.com/rss/articles/CBMi8AFBVV95cUxObDdWUC04ZGhOQ3MyVXpia240bzJCeEFzMnNSVWZ2VkUwM25meXFYUkJWOFprSV9Od0UzcEpMcnlMYjVjQXY4UWVEV1NVQThoSEFXOFpfUDNYa1d6R2x0cGtLLUp2Skl3ZDd3V1VaMnc4Q01jVHlua0lGZHhUeUwtbG96bG1BZnVOaUhnWkxSX0FnSG5QVVpYNXhpNWlKaWJYWVlMbThVV2xqUkVZQ0RNc2xiU2xkSjN2TnJsUDFSOVJfNlZsQU9hWGxVZTFZZGpVUmNib0dsdXMwZUJOcnR3Yk5QMlZRaVBqQk9wMlVhd2g?oc=5</link>
-    <guid isPermaLink="false">iadeldia-2026-12-26-2</guid>
-    <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
-    <source url="https://iadeldia.vercel.app/archivo/2026-12-26">IA del día · Sábado 26 de diciembre de 2026</source>
-    <description>#2 · Score 72 · FM Universo 97.3. El monarca británico lanzó una advertencia sobre la inteligencia artificial en su mensaje navideño. El rey Carlos III se refirió a la inteligencia artificial en su mensaje de Navidad, señalando que no debe eclipsar a la humanidad. La declaración fue replicada por numerosos medios de habla hispana.</description>
-  </item>
-  <item>
-    <title>SpaceX compraría chips de IA de Nvidia por 250.000 millones de dólares</title>
-    <link>https://news.google.com/rss/articles/CBMisgJBVV95cUxNZ0NyMzQyOGZwNG0tUlBzMk91U1pKMmtsUHY5RGNDcEZsSUUybnM0OFRpY1VSb1JCMWhzZUxsNTlkQndBYW1HTG1DRHFRMEZual8yTm5raEZfc3dQTWdfT01UQ3U0dzdZMDZjeXNpSE1fdVoySDVvODh5VWtkOFZ3U2Nva192LTVCNTJMV1NhUm5OMXBjdVNzallWeDRDMmcyWFkxdkNldVZZbTFaRS1uY3FZSml0S1pGLWRlZzdhN3ljYVAwSTlmZTktRHJyN0hsa1NBaUpEWXZiMTQzTnJObGVsT0wtVDVvM1gzU1JQcFJLdDRUbGt4LS1vVDJhVlF0MzRrYTRLcEJVbV84NDJUbFJoQ1Y4YmRZX0libHdrMGx2c2E0Uk1Hb1hxd056ZEE2Q3c?oc=5</link>
-    <guid isPermaLink="false">iadeldia-2026-12-26-3</guid>
-    <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
-    <source url="https://iadeldia.vercel.app/archivo/2026-12-26">IA del día · Sábado 26 de diciembre de 2026</source>
-    <description>#3 · Score 72 · The Globe and Mail. Según informes, SpaceX adquiriría chips de IA de Nvidia por unos 250.000 millones de dólares. Medios financieros informan que SpaceX compraría chips de inteligencia artificial de Nvidia por 250.000 millones de dólares. El texto es una columna de opinión crítica sobre el acuerdo, pero la cifra reportada apunta a una inversión enorme en cómputo de IA.</description>
-  </item>
-  <item>
-    <title>Irán amenaza con destruir infraestructura de IA de EE.UU. si se reanuda la guerra</title>
-    <link>https://news.google.com/rss/articles/CBMiowFBVV95cUxOV0NacjhmcWFSN0NjaHJ4UVZ4UHVXQWJsUUF4aVl3bjRFVnBZTHJRWkZFQTlrX0VyaFMxcEEzdGZVZC1lVWluYVpkU0hlVFQxNDU0SkNobGtCOG9LS1pseTEzN0xuYTlLZmp3d20zMXJkbGc4WFFfZS1SQlRqY0dnRXRUejJfN1hmN1gzalpXMEpPTFlJQmtWOHRhb290MEotdnBZ0gGoAUFVX3lxTE9vdk5QUVptc2hhUzVzaENHT3VoUE1aV1NNSVVZc0VvbEJ4UFk0RjFQaktJY0tyRC0zQmRaVFFYMjRyVXNMR2VsLThwUzVfNTVDcmxMNnRJN09RXzNXN0hRbkxfZTJNWWpkV3g0Rkt6aTQ5bENtaW53akRLZ1NrSjlWWDl0eXEwOHVNSFVmMnppNl9VMVFzdkhQNC1JU3BYWnFFSE5YSE55Zw?oc=5</link>
-    <guid isPermaLink="false">iadeldia-2026-12-26-4</guid>
-    <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
-    <source url="https://iadeldia.vercel.app/archivo/2026-12-26">IA del día · Sábado 26 de diciembre de 2026</source>
-    <description>#4 · Score 68 · Fox News. Irán advirtió que atacaría la infraestructura de inteligencia artificial estadounidense si el conflicto se reanuda. Irán declaró que destruiría la infraestructura de inteligencia artificial de Estados Unidos si se reanuda la guerra, según Fox News y Al Jazeera. Muestra cómo la infraestructura de IA entra en la agenda geopolítica.</description>
-  </item>
-  <item>
-    <title>Corea del Sur: presunto hackeo con IA expone datos de 860.000 viajeros</title>
-    <link>https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUXlpZnZhNmZpM3ZBTmFydzMxeW94SXVjWTRTXzg3dHF4ZkFXOUZTd190d0FfYlFZWURORWRoNUVIWUdGMnV0a29GWkRWcE12YXlteDdSZjlaTGVEc2F3RVNMVzA3SEpRc2d4Z3dfZ19sOHRTUk55MXcxV0E1am9jdkhuMG1HTjVQc2tadGl6NGFjRHV0Z25Nb29wVUlncUxDSUk4bGlidk5LdW9UakhWdWN6LVFIX3J1?oc=5</link>
-    <guid isPermaLink="false">iadeldia-2026-12-26-5</guid>
-    <pubDate>Sat, 26 Dec 2026 09:00:00 -0300</pubDate>
-    <source url="https://iadeldia.vercel.app/archivo/2026-12-26">IA del día · Sábado 26 de diciembre de 2026</source>
-    <description>#5 · Score 66 · Reuters. Corea del Sur investiga un presunto ciberataque asistido por IA que expuso datos de 860.000 viajeros. Reuters informa que Corea del Sur sospecha que un hackeo con IA expuso datos de 860.000 viajeros. Es un ejemplo del uso de la IA en ciberataques.</description>
   </item>
 </channel>
 </rss>
